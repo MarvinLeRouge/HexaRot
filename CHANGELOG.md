@@ -434,6 +434,7 @@ automatically from Conventional Commits history.
 - Auto-promote ready items (#342)
 - Update CHANGELOG.md (#343)
 - Update CHANGELOG.md (#352)
+- Update CHANGELOG.md (#357)
 
 ### Other
 
@@ -465,6 +466,10 @@ automatically from Conventional Commits history.
 - Bump the npm-minor-patch group across 1 directory with 11 updates
 - Bump the npm-minor-patch group in /backend with 2 updates
 - Bump the npm-minor-patch group in /frontend with 2 updates
+- Bump lint-staged
+- Bump vue in /frontend in the vue group
+- Bump the npm-minor-patch group in /backend with 11 updates
+- Bump the npm-minor-patch group across 1 directory with 9 updates
 
 ### Refactoring
 

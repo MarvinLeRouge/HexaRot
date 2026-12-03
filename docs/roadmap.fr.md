@@ -50,6 +50,7 @@
 - [x] FIX-008 - Déployer les images taguées avec le SHA du commit plutôt que `latest` (`IMAGE_TAG` n'était jamais fixé)
 - [x] CHORE-016 - Aligner le runtime Node sur la 26 LTS (CI, images Docker, engines, @types/node du frontend, docs)
 - [x] FIX-009 - Corriger l'alerte ReDoS de effect (haute, figée par @prisma/config de Prisma 7)
+- [x] FIX-010 - Corriger l'avis critique cross-spawn (GHSA-ghv9-86vm-4v8m, injection de commande sous Windows) dans les lockfiles backend et frontend : cross-spawn 7.0.6 -> 7.1.2, lockfile seulement, la porte d'audit de la CI allait faire échouer chaque PR
 - [x] CI-007 - Épingler chaque GitHub Action sur sa majeure actuelle par SHA de commit, workflow changelog sur Node 26, aligner la config Dependabot (groupe actions unique)
 - [x] CI-008 - Renommer le workflow de déploiement en build-push-deploy.yml, deux jobs explicites (Build & push, Deploy), sans changement fonctionnel
 - [x] CI-009 - Analyser les modifications indexées avec gitleaks dans le hook pre-commit

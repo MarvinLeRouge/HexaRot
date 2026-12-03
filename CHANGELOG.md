@@ -86,6 +86,7 @@ automatically from Conventional Commits history.
 - Drop the em dash from the API weakness warnings
 - Deploy the images tagged with the commit SHA (FIX-008)
 - Patch the effect redos advisory (FIX-009)
+- Patch the critical cross-spawn advisory (FIX-010)
 
 ### CI/CD
 
@@ -435,6 +436,7 @@ automatically from Conventional Commits history.
 - Update CHANGELOG.md (#343)
 - Update CHANGELOG.md (#352)
 - Update CHANGELOG.md (#357)
+- Update CHANGELOG.md (#362)
 
 ### Other
 

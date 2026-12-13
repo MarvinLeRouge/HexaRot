@@ -57,7 +57,9 @@ lecture. Les clés sont indépendantes du message et réutilisables.
 ### `reading-order/`
 
 `ReadingOrderStrategy` est l'interface implémentée par chacune des quatre
-directions (LR-TB, RL-TB, TB-LR, BT-LR, chacune avec un mode alterné optionnel).
+directions (LR-TB, RL-TB, TB-LR, BT-LR, chacune avec un mode alterné optionnel)
+et par la spirale en sens horaire (SPIRAL-IN du coin supérieur gauche vers le
+centre, SPIRAL-OUT le même chemin à l'envers).
 Le `reading-order.registry.ts` résout une stratégie à partir de son identifiant
 encodé dans la clé.
 

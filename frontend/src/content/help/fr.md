@@ -55,7 +55,9 @@ bloc.
 Le chemin suivi pour parcourir les blocs, qui détermine quel bloc reçoit
 quelle rotation : de gauche à droite puis de haut en bas, de droite à gauche,
 de haut en bas ou de bas en haut. Les variantes "alternées" inversent le
-sens à chaque nouvelle ligne ou colonne, comme un serpent.
+sens à chaque nouvelle ligne ou colonne, comme un serpent. Les spirales
+tournent dans le sens horaire, anneau par anneau, du coin supérieur gauche
+vers le centre, ou suivent le même chemin du centre vers l'extérieur.
 
 ### Taille du cryptogramme {#cryptogram-size}
 
@@ -86,11 +88,12 @@ un résultat plus solide.
 
 La clé regroupe tous les réglages (taille du bloc pivot, séquence de
 rotation, sens de lecture et taille du cryptogramme) dans un code court comme
-`HR2·0ZL3ID` : les lettres HR, un numéro de version, un séparateur, puis 6 à
-16 caractères (davantage pour une séquence de rotation plus longue). Les clés
-commençant par `HR1`, créées avant que la séquence puisse varier en longueur,
-fonctionnent toujours ; elles contiennent aussi un sens de rotation, affiché
-quand vous en analysez une.
+`HR3·1Z670L` : les lettres HR, un numéro de version, un séparateur, puis 6 à
+17 caractères (davantage pour une séquence de rotation plus longue). Les clés
+commençant par `HR2`, créées avant les sens de lecture en spirale,
+fonctionnent toujours. Les clés commençant par `HR1`, créées avant que la
+séquence puisse varier en longueur, fonctionnent aussi ; elles contiennent un
+sens de rotation, affiché quand vous en analysez une.
 
 La clé ne dépend pas du message : vous pouvez la réutiliser pour autant de
 messages que vous le souhaitez. Choisissez "Clé existante" sur la page

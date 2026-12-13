@@ -35,7 +35,7 @@ POST /api/encode
 {
   "png": "<PNG encodé en base64>",
   "svg": "<chaîne SVG>",
-  "key": "HR2·0ZL3ID",
+  "key": "HR3·1Z670L",
   "warnings": [],
   "unknownChars": [],
   "size": "medium"
@@ -70,7 +70,7 @@ POST /api/decode
 {
   "cryptogram": "<PNG encodé en base64 ou chaîne SVG brute>",
   "format": "png",
-  "key": "HR2·0ZL3ID"
+  "key": "HR3·1Z670L"
 }
 ```
 
@@ -122,7 +122,7 @@ POST /api/key/generate
 
 ```json
 {
-  "key": "HR2·0ZL3ID"
+  "key": "HR3·1Z670L"
 }
 ```
 
@@ -140,7 +140,7 @@ s'analysent toujours.
 ```json
 POST /api/key/parse
 {
-  "key": "HR2·0ZL3ID"
+  "key": "HR3·1Z670L"
 }
 ```
 
@@ -160,7 +160,7 @@ Une clé HexaRot condense tous les paramètres de chiffrement dans une courte
 chaîne base36 :
 
 ```
-HR2·0ZL3ID
+HR3·1Z670L
 │  │ └─── paramètres encodés (base36)
 │  └───── séparateur
 └──────── préfixe de version
@@ -168,7 +168,7 @@ HR2·0ZL3ID
 
 | Paramètre | Valeur exemple | Signification |
 |---|---|---|
-| Version | `2` | Version du format de clé (les clés `1` se décodent toujours) |
+| Version | `3` | Version du format de clé (les clés `1` et `2` se décodent toujours) |
 | Taille de bloc pivot | `5` | Blocs de 5×5 cases |
 | Séquence de rotations | `[0°, 90°, 180°, 270°]` | De 4 à 32 angles, répétitions permises, jamais uniquement 0° |
 | Ordre de lecture | `LR-TB` | Gauche-droite, haut-bas |

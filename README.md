@@ -24,7 +24,7 @@ then scrambles that grid by applying geometric rotations to fixed-size pivot blo
 deliberately dislocating symbols to produce visual noise.
 
 All encryption parameters (block size, rotation sequence, reading order, cryptogram size) are
-packed into a compact base36 key string prefixed with `HR` (for example `HR2·0ZL3ID`).
+packed into a compact base36 key string prefixed with `HR` (for example `HR3·1Z670L`).
 The same key decodes any message it was used to encode.
 
 ---
@@ -37,7 +37,7 @@ The same key decodes any message it was used to encode.
 - **Parameter validation**: GCD-based weakness detection with override
 - **Transliteration**: accented characters handled automatically (é→E, à→A, ç→C…)
 - **Configurable rendering**: small / medium / large output size
-- **4 reading orders**: LR-TB, RL-TB, TB-LR, BT-LR, each with optional alternate mode
+- **10 reading orders**: LR-TB, RL-TB, TB-LR, BT-LR, each with optional alternate mode, plus an inward and an outward spiral (SPIRAL-IN, SPIRAL-OUT)
 - **REST API**: full encoding/decoding pipeline accessible programmatically
 
 ---
@@ -74,7 +74,7 @@ including request/response examples.
 A HexaRot key encodes all encryption parameters into a short base36 string:
 
 ```
-HR2·0ZL3ID
+HR3·1Z670L
 │  │ └─── encoded parameters (base36)
 │  └───── separator
 └──────── version prefix
@@ -84,7 +84,7 @@ The parameters packed into the key, with example values:
 
 | Parameter | Example value | Meaning |
 |---|---|---|
-| Version | `2` | Key format version (`1` keys still decode) |
+| Version | `3` | Key format version (`1` and `2` keys still decode) |
 | Pivot block size | `5` | 5×5 cases per rotation block |
 | Rotation sequence | `[0°, 90°, 180°, 270°]` | 4 to 32 angles, repetitions allowed, never only 0° |
 | Reading order | `LR-TB` | Left-right, top-bottom |
@@ -141,8 +141,8 @@ frontend/
 
 V1 is complete: infra, cipher pipeline, key codec, API, frontend, and test
 coverage are all done. V2 has already shipped the French interface, the
-correlation score (API endpoint), user authentication, the help page and a random, variable-length rotation sequence (4 to 32 angles). Still
-to come: an animated decoding mode and a spiral reading order. See
+correlation score (API endpoint), user authentication, the help page, a random, variable-length rotation sequence (4 to 32 angles) and a spiral reading order. Still
+to come: an animated decoding mode. See
 [docs/roadmap.md](docs/roadmap.md) for the full breakdown.
 
 ---

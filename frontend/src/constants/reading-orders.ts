@@ -12,6 +12,8 @@ export const READING_ORDERS = [
   'RL-TB-ALT',
   'TB-LR-ALT',
   'BT-LR-ALT',
+  'SPIRAL-IN',
+  'SPIRAL-OUT',
 ] as const
 
 export type ReadingOrder = (typeof READING_ORDERS)[number]

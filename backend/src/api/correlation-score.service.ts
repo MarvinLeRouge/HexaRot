@@ -52,7 +52,7 @@ export class CorrelationScoreService {
       }
     } else {
       keyParams = {
-        version: 2,
+        version: 3,
         pivotBlockSize: dto.pivotBlockSize as number,
         rotationSequence: dto.rotationSequence as number[],
         rotationDirection: dto.rotationDirection as 'cw' | 'ccw',

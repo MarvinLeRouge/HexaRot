@@ -48,8 +48,8 @@
       },
       "key": {
         "label": "Clé HexaRot",
-        "placeholder": "HR2·xxxxxx",
-        "formatError": "Une clé HexaRot ressemble à HR2·0zl3id : \"HR\", un numéro de version, un séparateur, puis 6 à 16 caractères (4 pour les anciennes clés HR1)."
+        "placeholder": "HR3·xxxxxx",
+        "formatError": "Une clé HexaRot ressemble à HR3·1z670l : \"HR\", un numéro de version, un séparateur, puis 6 à 17 caractères (4 pour les anciennes clés HR1)."
       },
       "submit": {
         "label": "Encoder",
@@ -91,8 +91,8 @@
       },
       "key": {
         "label": "Clé HexaRot",
-        "placeholder": "HR2·xxxxxx",
-        "formatError": "Une clé HexaRot ressemble à HR2·0zl3id : \"HR\", un numéro de version, un séparateur, puis 6 à 16 caractères (4 pour les anciennes clés HR1)."
+        "placeholder": "HR3·xxxxxx",
+        "formatError": "Une clé HexaRot ressemble à HR3·1z670l : \"HR\", un numéro de version, un séparateur, puis 6 à 17 caractères (4 pour les anciennes clés HR1)."
       },
       "submit": {
         "label": "Décoder",
@@ -150,8 +150,8 @@
       "form": {
         "key": {
           "label": "Clé HexaRot",
-          "placeholder": "HR2·xxxxxx",
-          "formatError": "Une clé HexaRot ressemble à HR2·0zl3id : \"HR\", un numéro de version, un séparateur, puis 6 à 16 caractères (4 pour les anciennes clés HR1)."
+          "placeholder": "HR3·xxxxxx",
+          "formatError": "Une clé HexaRot ressemble à HR3·1z670l : \"HR\", un numéro de version, un séparateur, puis 6 à 17 caractères (4 pour les anciennes clés HR1)."
         },
         "submit": {
           "label": "Analyser",
@@ -289,7 +289,9 @@
     "LR-TB-ALT": "De gauche à droite, de haut en bas (lignes alternées)",
     "RL-TB-ALT": "De droite à gauche, de haut en bas (lignes alternées)",
     "TB-LR-ALT": "De haut en bas, de gauche à droite (colonnes alternées)",
-    "BT-LR-ALT": "De bas en haut, de gauche à droite (colonnes alternées)"
+    "BT-LR-ALT": "De bas en haut, de gauche à droite (colonnes alternées)",
+    "SPIRAL-IN": "Spirale, du coin supérieur gauche vers le centre (sens horaire)",
+    "SPIRAL-OUT": "Spirale, du centre vers le coin supérieur gauche"
   },
   "rotationSequence": {
     "length": "Nombre de rotations",

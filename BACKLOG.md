@@ -1135,7 +1135,7 @@ encode view.
 - **type:** feat
 - **id:** FEAT-019
 - **milestone:** v2
-- **status:** ready
+- **status:** done
 - **priority:** low
 - **domain:** reading-order
 - **complexity:** L
@@ -1156,6 +1156,15 @@ encoding (new reading order values in the key codec).
 - Both edge-to-centre and centre-to-edge variants are implemented
 - Strategy integrates with the key codec (new encoded values, backwards compatible)
 - Unit tests cover both variants for square and non-square grids
+
+#### Resolution (2026-12-13)
+
+`SpiralStrategy` walks clockwise ring by ring: `SPIRAL-IN` from the top-left
+corner to the centre, `SPIRAL-OUT` the same path reversed. The 3-bit reading
+order field of V2 keys was full, so `KeyCodec.encode` now produces V3 keys
+(`HR3·`, 4-bit reading order field, 6 to 17 payload characters); V1 and V2
+keys still decode. Frontend offers both spirals with EN/FR labels and accepts
+the V3 key shape.
 <!-- ITEM:END -->
 
 <!-- ITEM:BEGIN -->

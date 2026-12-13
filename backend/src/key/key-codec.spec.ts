@@ -8,7 +8,7 @@ import {
 // ─── Fixtures ─────────────────────────────────────────────────────────────────
 
 const BASE_PARAMS: KeyParams = {
-  version: 2,
+  version: 3,
   pivotBlockSize: 5,
   rotationSequence: [0, 1, 2, 3],
   rotationDirection: 'cw',
@@ -25,6 +25,8 @@ const ALL_READING_ORDERS: ReadingOrder[] = [
   'RL-TB-ALT',
   'TB-LR-ALT',
   'BT-LR-ALT',
+  'SPIRAL-IN',
+  'SPIRAL-OUT',
 ];
 
 /** Sequences of various lengths, with repeated angles, all valid in V2. */
@@ -95,7 +97,7 @@ describe('KeyCodec.validate()', () => {
   });
 
   it('returns false for an unknown version', () => {
-    expect(KeyCodec.validate('HR3·000000')).toBe(false);
+    expect(KeyCodec.validate('HR4·000000')).toBe(false);
   });
 
   it('returns false when the separator is missing', () => {
@@ -112,6 +114,13 @@ describe('KeyCodec.validate()', () => {
     expect(KeyCodec.validate(`HR2·${'0'.repeat(17)}`)).toBe(false);
   });
 
+  it('returns true for a well-formed V3 key, false when its payload is outside 6-17 characters', () => {
+    expect(KeyCodec.validate('HR3·000000')).toBe(true);
+    expect(KeyCodec.validate(`HR3·${'0'.repeat(17)}`)).toBe(true);
+    expect(KeyCodec.validate('HR3·00000')).toBe(false);
+    expect(KeyCodec.validate(`HR3·${'0'.repeat(18)}`)).toBe(false);
+  });
+
   it('returns false when the payload contains invalid characters', () => {
     expect(KeyCodec.validate('HR1·@@@@')).toBe(false);
     expect(KeyCodec.validate('HR2·@@@@@@')).toBe(false);
@@ -121,19 +130,20 @@ describe('KeyCodec.validate()', () => {
 // ─── encode() ─────────────────────────────────────────────────────────────────
 
 describe('KeyCodec.encode()', () => {
-  it('always returns a V2 key (HR2·)', () => {
-    expect(KeyCodec.encode(BASE_PARAMS).startsWith('HR2·')).toBe(true);
-    expect(KeyCodec.encode({ ...BASE_PARAMS, version: 1 })).toMatch(/^HR2·/);
+  it('always returns a V3 key (HR3·)', () => {
+    expect(KeyCodec.encode(BASE_PARAMS).startsWith('HR3·')).toBe(true);
+    expect(KeyCodec.encode({ ...BASE_PARAMS, version: 1 })).toMatch(/^HR3·/);
+    expect(KeyCodec.encode({ ...BASE_PARAMS, version: 2 })).toMatch(/^HR3·/);
   });
 
-  it('returns a 6-character payload for a 4-angle sequence and 16 for a 32-angle one', () => {
+  it('returns a 6-character payload for a 4-angle sequence and 17 for a 32-angle one', () => {
     const short = KeyCodec.encode(BASE_PARAMS);
     const long = KeyCodec.encode({
       ...BASE_PARAMS,
       rotationSequence: Array.from({ length: 32 }, () => 3),
     });
-    expect(short.length).toBe('HR2·'.length + 6);
-    expect(long.length).toBe('HR2·'.length + 16);
+    expect(short.length).toBe('HR3·'.length + 6);
+    expect(long.length).toBe('HR3·'.length + 17);
   });
 
   it('accepts sequence lengths from 4 to 32', () => {
@@ -209,10 +219,10 @@ describe('KeyCodec.decode()', () => {
   });
 
   it('throws for a key with unknown version', () => {
-    expect(() => KeyCodec.decode('HR3·000000')).toThrow();
+    expect(() => KeyCodec.decode('HR4·000000')).toThrow();
   });
 
-  it('throws for a V2 key whose payload length does not match its sequence length (truncated key)', () => {
+  it('throws for a key whose payload length does not match its sequence length (truncated key)', () => {
     const key = KeyCodec.encode({
       ...BASE_PARAMS,
       rotationSequence: Array.from({ length: 20 }, () => 2),
@@ -255,7 +265,65 @@ describe('KeyCodec.decode()', () => {
     expect(() => KeyCodec.decode(withPayload('HR2·', payload))).toThrow(/size/);
   });
 
-  it('decodes lowercase V2 keys', () => {
+  it('throws for a V3 key that unpacks to an unknown reading order index', () => {
+    // pivotBlockSize=5 | order index 15 << 8 | one 90° angle at bit 19.
+    const payload = (5 + 15 * 2 ** 8 + 1 * 2 ** 19)
+      .toString(36)
+      .toUpperCase()
+      .padStart(6, '0');
+    expect(() => KeyCodec.decode(withPayload('HR3·', payload))).toThrow(
+      /reading order/,
+    );
+  });
+
+  it('still decodes a V2 key handed out before V3 (3-bit reading order field)', () => {
+    expect(KeyCodec.decode('HR2·0ZL3ID')).toEqual({
+      ...BASE_PARAMS,
+      version: 2,
+    });
+  });
+
+  it.each([
+    [
+      'HR2·0L2N7R',
+      {
+        pivotBlockSize: 7,
+        rotationSequence: [3, 1, 0, 2],
+        readingOrder: 'BT-LR-ALT',
+        size: 'large',
+      },
+    ],
+    [
+      'HR2·7OUL2BW',
+      {
+        pivotBlockSize: 12,
+        rotationSequence: [2, 0, 3, 1, 1, 2, 3, 3, 0],
+        readingOrder: 'RL-TB-ALT',
+        size: 'medium',
+      },
+    ],
+    [
+      'HR2·F6L26DKQF9RK0GE7',
+      {
+        pivotBlockSize: 255,
+        rotationSequence: Array.from({ length: 32 }, (_, i) => (i * 7 + 1) % 4),
+        readingOrder: 'TB-LR',
+        size: 'small',
+      },
+    ],
+  ] as const)(
+    'decodes the V2 key %s, encoded before V3, to its original params',
+    (key, params) => {
+      expect(KeyCodec.decode(key)).toEqual({
+        version: 2,
+        rotationDirection: 'cw',
+        ...params,
+        rotationSequence: [...params.rotationSequence],
+      });
+    },
+  );
+
+  it('decodes lowercase keys', () => {
     const key = KeyCodec.encode(BASE_PARAMS);
     const lower = withPayload(
       key,
@@ -267,12 +335,12 @@ describe('KeyCodec.decode()', () => {
 
 // ─── Round-trip ───────────────────────────────────────────────────────────────
 
-describe('KeyCodec round-trip (V2)', () => {
+describe('KeyCodec round-trip (V3)', () => {
   it('recovers base params after encode → decode', () => {
     expect(KeyCodec.decode(KeyCodec.encode(BASE_PARAMS))).toEqual(BASE_PARAMS);
   });
 
-  it('decodes every V2 key as clockwise', () => {
+  it('decodes every V3 key as clockwise', () => {
     const params = { ...BASE_PARAMS, rotationDirection: 'ccw' as const };
     expect(KeyCodec.decode(KeyCodec.encode(params)).rotationDirection).toBe(
       'cw',

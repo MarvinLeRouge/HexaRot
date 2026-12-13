@@ -1,7 +1,9 @@
 /**
- * V1 reading orders supported by the HexaRot cipher.
+ * Reading orders supported by the HexaRot cipher.
  * The `-ALT` suffix denotes the alternate (boustrophedon) modifier, which
  * reverses the traversal direction at each new row or column.
+ * `SPIRAL-IN` walks clockwise from the top-left corner to the centre,
+ * `SPIRAL-OUT` walks the same path from the centre outward.
  */
 export type ReadingOrder =
   | 'LR-TB'
@@ -11,7 +13,9 @@ export type ReadingOrder =
   | 'LR-TB-ALT'
   | 'RL-TB-ALT'
   | 'TB-LR-ALT'
-  | 'BT-LR-ALT';
+  | 'BT-LR-ALT'
+  | 'SPIRAL-IN'
+  | 'SPIRAL-OUT';
 
 /** A single block's position in the block grid (not case coordinates). */
 export interface BlockCoordinate {

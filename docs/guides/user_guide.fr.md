@@ -19,7 +19,9 @@ Ce guide couvre l'usage de l'interface web HexaRot : Encode, Decode et Key.
    - **Séquence et direction de rotation** : quelle rotation s'applique à chaque
      bloc, dans quel ordre, sens horaire ou antihoraire.
    - **Ordre de lecture** : la direction de parcours des blocs (gauche-droite/
-     haut-bas, et variantes), avec un mode alterné optionnel.
+     haut-bas, et variantes), avec un mode alterné optionnel, ou une spirale en
+     sens horaire du coin supérieur gauche vers le centre, ou du centre vers
+     l'extérieur.
    - **Taille de sortie** : small, medium ou large.
 4. Si une combinaison de paramètres affaiblit le cryptogramme (détecté via une
    vérification par PGCD par rapport aux dimensions du symbole de l'alphabet),

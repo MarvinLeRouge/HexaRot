@@ -22,7 +22,7 @@
 
 - ✅ French interface (i18n)
 - ⬜ Animated decoding mode
-- ⬜ Spiral reading order
+- ✅ Spiral reading order (inward and outward, V3 keys)
 - ✅ Correlation score (API endpoint)
 - ✅ User authentication
 - ✅ Help page (concept and settings, English and French)

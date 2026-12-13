@@ -163,6 +163,7 @@ describe('EncodeView', () => {
     it.each([
       ['size', 'select[name="size"]', 'large'],
       ['readingOrder', 'select[name="readingOrder"]', 'BT-LR-ALT'],
+      ['readingOrder', 'select[name="readingOrder"]', 'SPIRAL-OUT'],
     ])('includes the selected %s value in the API payload', async (field, selector, value) => {
       vi.mocked(postJson).mockResolvedValue(MOCK_ENCODE_RESPONSE)
       const wrapper = mountView()

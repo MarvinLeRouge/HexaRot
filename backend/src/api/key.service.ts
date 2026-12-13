@@ -31,7 +31,7 @@ export class KeyService {
 
   generate(dto: KeyGenerateRequestDto): { key: string } {
     const keyParams: KeyParams = {
-      version: 2,
+      version: 3,
       pivotBlockSize: dto.pivotBlockSize ?? DEFAULT_PIVOT_BLOCK_SIZE,
       rotationSequence: dto.rotationSequence ?? [...DEFAULT_ROTATION_SEQUENCE],
       rotationDirection: dto.rotationDirection ?? DEFAULT_ROTATION_DIRECTION,

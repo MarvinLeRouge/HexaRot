@@ -307,6 +307,7 @@ automatically from Conventional Commits history.
 - Encode keys as format v2 with a variable-length rotation sequence
 - Reject a rotation sequence that leaves every block unrotated
 - Edit a variable-length rotation sequence without a direction control
+- Add inward and outward spiral reading orders (FEAT-019)
 
 ### Miscellaneous
 

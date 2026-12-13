@@ -98,13 +98,13 @@ describe('POST /api/decode (e2e)', () => {
       },
     );
 
-    it('recovers the message with a 12-angle V2 sequence with repeated angles', async () => {
+    it('recovers the message with a 12-angle sequence with repeated angles', async () => {
       const encoded = await encode({
         ...BASE_ENCODE_BODY,
         message: 'VARIABLE LENGTH',
         rotationSequence: [3, 3, 1, 0, 2, 1, 1, 0, 0, 2, 3, 1],
       });
-      expect(encoded.key).toMatch(/^HR2·[0-9A-Z]{9}$/);
+      expect(encoded.key).toMatch(/^HR3·[0-9A-Z]{9}$/);
       const res = await request(app.getHttpServer())
         .post('/api/decode')
         .send({ cryptogram: encoded.png, format: 'png', key: encoded.key });

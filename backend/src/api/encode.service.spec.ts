@@ -188,7 +188,7 @@ describe('EncodeService', () => {
     it('throws BadRequestException in key mode when the key leaves every block of the message unrotated', async () => {
       const service = makeService();
       const key = KeyCodec.encode({
-        version: 2,
+        version: 3,
         pivotBlockSize: VALID_PARAMS_DTO.pivotBlockSize as number,
         rotationSequence: [0, 0, 0, 0, 1],
         rotationDirection: 'cw',

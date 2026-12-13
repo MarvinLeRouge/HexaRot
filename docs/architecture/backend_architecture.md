@@ -54,7 +54,9 @@ Keys are message-independent and reusable.
 ### `reading-order/`
 
 `ReadingOrderStrategy` is the interface each of the four directions (LR-TB,
-RL-TB, TB-LR, BT-LR, each with an optional alternate mode) implements. The
+RL-TB, TB-LR, BT-LR, each with an optional alternate mode) and the clockwise
+spiral (SPIRAL-IN from the top-left corner to the centre, SPIRAL-OUT the same
+path reversed) implements. The
 `reading-order.registry.ts` resolves a strategy from its key-encoded identifier.
 
 ### `renderer/`

@@ -9,6 +9,8 @@ describe('isValidKeyFormat', () => {
     ['HR1·A1B2'],
     ['HR2·0ZL3ID'],
     ['HR2·0123456789ABCDEF'],
+    ['HR3·1Z670L'],
+    ['HR3·0123456789ABCDEFG'],
   ])('accepts a well-formed key: %s', (key) => {
     expect(isValidKeyFormat(key)).toBe(true)
   })
@@ -22,6 +24,8 @@ describe('isValidKeyFormat', () => {
     ['an unknown version', 'HR9·zzzz'],
     ['a V2 payload too short', 'HR2·a1b2'],
     ['a V2 payload too long', 'HR2·0123456789ABCDEFG'],
+    ['a V3 payload too short', 'HR3·a1b2c'],
+    ['a V3 payload too long', 'HR3·0123456789ABCDEFGH'],
     ['empty string', ''],
   ])('rejects %s', (_label, key) => {
     expect(isValidKeyFormat(key)).toBe(false)
@@ -50,6 +54,7 @@ describe('normalizeKeyInput', () => {
     ['HR1·A1B2 · Medium', 'HR1·A1B2'],
     ['HR1·A1B2 · Petite', 'HR1·A1B2'],
     ['hr2.0zl3id', 'HR2·0zl3id'],
+    ['hr3.0123456789abcdefg', 'HR3·0123456789abcdefg'],
   ])('rewrites %s to the canonical form %s', (input, expected) => {
     expect(normalizeKeyInput(input)).toBe(expected)
   })

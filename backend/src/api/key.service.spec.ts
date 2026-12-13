@@ -37,7 +37,7 @@ describe('KeyService', () => {
         readingOrder: 'RL-TB',
       };
       const result = service.generate(dto);
-      expect(result.key).toMatch(/^HR2·[0-9A-Z]{6}$/);
+      expect(result.key).toMatch(/^HR3·[0-9A-Z]{6}$/);
       const decoded = KeyCodec.decode(result.key);
       expect(decoded.pivotBlockSize).toBe(7);
       // ccw is folded into the angles: [3,2,1,0] ccw is [1,2,3,0] cw.
@@ -48,7 +48,7 @@ describe('KeyService', () => {
 
     it('returns a valid HR key string with default parameters when no body is provided', () => {
       const result = service.generate({});
-      expect(result.key).toMatch(/^HR2·[0-9A-Z]{6}$/);
+      expect(result.key).toMatch(/^HR3·[0-9A-Z]{6}$/);
       const decoded = KeyCodec.decode(result.key);
       expect(decoded.pivotBlockSize).toBe(5);
       expect(decoded.rotationSequence).toEqual([0, 1, 2, 3]);
@@ -115,7 +115,7 @@ describe('KeyService', () => {
   describe('parse', () => {
     it('returns all decoded params for a valid HR key', () => {
       const key = KeyCodec.encode({
-        version: 2,
+        version: 3,
         pivotBlockSize: 5,
         rotationSequence: [0, 1, 2, 3],
         rotationDirection: 'cw',
@@ -132,7 +132,7 @@ describe('KeyService', () => {
 
     it('returns the correct rotationSequence as an array of angles for a non-identity sequence', () => {
       const key = KeyCodec.encode({
-        version: 2,
+        version: 3,
         pivotBlockSize: 5,
         rotationSequence: [3, 1, 0, 2],
         rotationDirection: 'cw',

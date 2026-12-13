@@ -24,7 +24,7 @@ puis brouille cette grille en appliquant des rotations géométriques à des blo
 taille fixe, disloquant délibérément les symboles pour produire du bruit visuel.
 
 Tous les paramètres de chiffrement (taille de bloc, séquence de rotations, ordre de lecture,
-taille du cryptogramme) sont condensés dans une clé base36 compacte préfixée `HR` (par exemple `HR2·0ZL3ID`).
+taille du cryptogramme) sont condensés dans une clé base36 compacte préfixée `HR` (par exemple `HR3·1Z670L`).
 La même clé déchiffre tous les messages qu'elle a servi à chiffrer.
 
 ---
@@ -37,7 +37,7 @@ La même clé déchiffre tous les messages qu'elle a servi à chiffrer.
 - **Validation des paramètres** : détection de faiblesse par PGCD, avec override possible
 - **Translittération** : caractères accentués traités automatiquement (é→E, à→A, ç→C…)
 - **Rendu configurable** : taille de sortie small / medium / large
-- **4 ordres de lecture** : LR-TB, RL-TB, TB-LR, BT-LR, chacun avec mode alterné optionnel
+- **10 ordres de lecture** : LR-TB, RL-TB, TB-LR, BT-LR, chacun avec mode alterné optionnel, plus une spirale vers le centre et une spirale vers l'extérieur (SPIRAL-IN, SPIRAL-OUT)
 - **API REST** : pipeline complet d'encodage/décodage accessible programmatiquement
 
 ---
@@ -74,7 +74,7 @@ complète, avec des exemples de requêtes/réponses.
 Une clé HexaRot condense tous les paramètres de chiffrement dans une courte chaîne base36 :
 
 ```
-HR2·0ZL3ID
+HR3·1Z670L
 │  │ └─── paramètres encodés (base36)
 │  └───── séparateur
 └──────── préfixe de version
@@ -84,7 +84,7 @@ Les paramètres condensés dans la clé, avec exemples de valeurs :
 
 | Paramètre | Valeur exemple | Signification |
 |---|---|---|
-| Version | `2` | Version du format de clé (les clés `1` se décodent toujours) |
+| Version | `3` | Version du format de clé (les clés `1` et `2` se décodent toujours) |
 | Taille de bloc pivot | `5` | Blocs de 5×5 cases |
 | Séquence de rotations | `[0°, 90°, 180°, 270°]` | De 4 à 32 angles, répétitions permises, jamais uniquement 0° |
 | Ordre de lecture | `LR-TB` | Gauche-droite, haut-bas |
@@ -143,8 +143,8 @@ frontend/
 La V1 est terminée : infra, pipeline de chiffrement, codec de clé, API, frontend
 et couverture de tests sont tous faits. La V2 a déjà livré l'interface en
 français, le score de corrélation (endpoint d'API), l'authentification
-utilisateur, la page d'aide et une séquence de rotation aléatoire de longueur variable (4 à 32 angles). Restent à venir : un mode de décodage animé et un
-ordre de lecture en spirale. Voir [docs/roadmap.fr.md](docs/roadmap.fr.md) pour
+utilisateur, la page d'aide, une séquence de rotation aléatoire de longueur variable (4 à 32 angles) et un
+ordre de lecture en spirale. Reste à venir : un mode de décodage animé. Voir [docs/roadmap.fr.md](docs/roadmap.fr.md) pour
 le détail complet.
 
 ---

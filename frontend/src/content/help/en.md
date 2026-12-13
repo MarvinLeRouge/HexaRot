@@ -53,7 +53,8 @@ the reading order can work out the angles one block at a time.
 The path used to visit the blocks, which decides which block gets which
 rotation: left to right then top to bottom, right to left, top to bottom, or
 bottom to top. The "alternating" variants reverse the direction at every new
-row or column, like a snake.
+row or column, like a snake. The spirals walk clockwise ring by ring, from
+the top-left corner to the centre, or the same path from the centre outward.
 
 ### Cryptogram size {#cryptogram-size}
 
@@ -81,9 +82,10 @@ stronger result.
 
 The key packs every setting (pivot block size, rotation sequence, reading
 order and cryptogram size) into a short code such as
-`HR2·0ZL3ID`: the letters HR, a version number, a separator, then 6 to 16
-characters (more for a longer rotation sequence). Keys starting with `HR1`,
-made before the rotation sequence could vary in length, still work; they
+`HR3·1Z670L`: the letters HR, a version number, a separator, then 6 to 17
+characters (more for a longer rotation sequence). Keys starting with `HR2`,
+made before the spiral reading orders, still work. Keys starting with `HR1`,
+made before the rotation sequence could vary in length, still work too; they
 also hold a rotation direction, shown when you parse one.
 
 The key does not depend on the message, so you can reuse it for as many

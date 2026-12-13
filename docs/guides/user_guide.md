@@ -18,7 +18,8 @@ This guide covers using the HexaRot web interface: Encode, Decode, and Key.
    - **Rotation sequence and direction**: which rotation applies to each block,
      in which order, clockwise or counter-clockwise.
    - **Reading order**: the direction blocks are traversed (left-right/top-bottom,
-     and variants), with an optional alternating mode.
+     and variants), with an optional alternating mode, or a clockwise spiral
+     from the top-left corner to the centre, or from the centre outward.
    - **Output size**: small, medium, or large.
 4. If a parameter combination weakens the cryptogram (detected via a GCD check
    against the alphabet's symbol dimensions), a warning is shown; you can adjust

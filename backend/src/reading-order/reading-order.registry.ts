@@ -7,6 +7,7 @@ import { LrTbStrategy } from './strategies/lr-tb.strategy';
 import { RlTbStrategy } from './strategies/rl-tb.strategy';
 import { TbLrStrategy } from './strategies/tb-lr.strategy';
 import { BtLrStrategy } from './strategies/bt-lr.strategy';
+import { SpiralStrategy } from './strategies/spiral.strategy';
 
 /**
  * Resolves a ReadingOrder value to its concrete ReadingOrderStrategy
@@ -23,6 +24,8 @@ export class ReadingOrderRegistry {
     'RL-TB-ALT': new RlTbStrategy(true),
     'TB-LR-ALT': new TbLrStrategy(true),
     'BT-LR-ALT': new BtLrStrategy(true),
+    'SPIRAL-IN': new SpiralStrategy(false),
+    'SPIRAL-OUT': new SpiralStrategy(true),
   };
 
   /** Returns the strategy implementing the given reading order. */

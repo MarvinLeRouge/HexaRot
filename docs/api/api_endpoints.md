@@ -35,7 +35,7 @@ POST /api/encode
 {
   "png": "<base64-encoded PNG>",
   "svg": "<SVG string>",
-  "key": "HR2·0ZL3ID",
+  "key": "HR3·1Z670L",
   "warnings": [],
   "unknownChars": [],
   "size": "medium"
@@ -68,7 +68,7 @@ POST /api/decode
 {
   "cryptogram": "<base64-encoded PNG or raw SVG string>",
   "format": "png",
-  "key": "HR2·0ZL3ID"
+  "key": "HR3·1Z670L"
 }
 ```
 
@@ -120,7 +120,7 @@ POST /api/key/generate
 
 ```json
 {
-  "key": "HR2·0ZL3ID"
+  "key": "HR3·1Z670L"
 }
 ```
 
@@ -137,7 +137,7 @@ permutations of the four angles, plus a direction) still decode and parse.
 ```json
 POST /api/key/parse
 {
-  "key": "HR2·0ZL3ID"
+  "key": "HR3·1Z670L"
 }
 ```
 
@@ -156,7 +156,7 @@ POST /api/key/parse
 A HexaRot key encodes all encryption parameters into a short base36 string:
 
 ```
-HR2·0ZL3ID
+HR3·1Z670L
 │  │ └─── encoded parameters (base36)
 │  └───── separator
 └──────── version prefix
@@ -164,7 +164,7 @@ HR2·0ZL3ID
 
 | Parameter | Example value | Meaning |
 |---|---|---|
-| Version | `2` | Key format version (`1` keys still decode) |
+| Version | `3` | Key format version (`1` and `2` keys still decode) |
 | Pivot block size | `5` | 5×5 cases per rotation block |
 | Rotation sequence | `[0°, 90°, 180°, 270°]` | 4 to 32 angles, repetitions allowed, never only 0° |
 | Reading order | `LR-TB` | Left-right, top-bottom |

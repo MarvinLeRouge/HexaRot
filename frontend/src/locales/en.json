@@ -48,8 +48,8 @@
       },
       "key": {
         "label": "HexaRot key",
-        "placeholder": "HR2·xxxxxx",
-        "formatError": "A HexaRot key looks like HR2·0zl3id - \"HR\", a version number, a separator, then 6 to 16 characters (4 for older HR1 keys)."
+        "placeholder": "HR3·xxxxxx",
+        "formatError": "A HexaRot key looks like HR3·1z670l - \"HR\", a version number, a separator, then 6 to 17 characters (4 for older HR1 keys)."
       },
       "submit": {
         "label": "Encode",
@@ -91,8 +91,8 @@
       },
       "key": {
         "label": "HexaRot key",
-        "placeholder": "HR2·xxxxxx",
-        "formatError": "A HexaRot key looks like HR2·0zl3id - \"HR\", a version number, a separator, then 6 to 16 characters (4 for older HR1 keys)."
+        "placeholder": "HR3·xxxxxx",
+        "formatError": "A HexaRot key looks like HR3·1z670l - \"HR\", a version number, a separator, then 6 to 17 characters (4 for older HR1 keys)."
       },
       "submit": {
         "label": "Decode",
@@ -150,8 +150,8 @@
       "form": {
         "key": {
           "label": "HexaRot key",
-          "placeholder": "HR2·xxxxxx",
-          "formatError": "A HexaRot key looks like HR2·0zl3id - \"HR\", a version number, a separator, then 6 to 16 characters (4 for older HR1 keys)."
+          "placeholder": "HR3·xxxxxx",
+          "formatError": "A HexaRot key looks like HR3·1z670l - \"HR\", a version number, a separator, then 6 to 17 characters (4 for older HR1 keys)."
         },
         "submit": {
           "label": "Parse",
@@ -289,7 +289,9 @@
     "LR-TB-ALT": "Left to right, top to bottom (alternating rows)",
     "RL-TB-ALT": "Right to left, top to bottom (alternating rows)",
     "TB-LR-ALT": "Top to bottom, left to right (alternating columns)",
-    "BT-LR-ALT": "Bottom to top, left to right (alternating columns)"
+    "BT-LR-ALT": "Bottom to top, left to right (alternating columns)",
+    "SPIRAL-IN": "Spiral, from the top-left corner to the centre (clockwise)",
+    "SPIRAL-OUT": "Spiral, from the centre to the top-left corner"
   },
   "rotationSequence": {
     "length": "Number of rotations",

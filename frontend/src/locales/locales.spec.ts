@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import en from './en.json'
 import fr from './fr.json'
+import { READING_ORDERS } from '../constants/reading-orders'
 
 type Messages = { [key: string]: string | Messages }
 
@@ -30,5 +31,11 @@ describe.each([['fr', fr]])('locale file %s', (_name, messages) => {
     for (const [key, message] of Object.entries(reference)) {
       expect(namedParameters(translated[key] ?? ''), key).toEqual(namedParameters(message))
     }
+  })
+})
+
+describe('reading order labels', () => {
+  it('has an English label for every reading order', () => {
+    expect(Object.keys(en.readingOrder).sort()).toEqual([...READING_ORDERS].sort())
   })
 })

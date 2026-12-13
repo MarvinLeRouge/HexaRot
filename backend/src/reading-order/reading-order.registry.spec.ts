@@ -3,6 +3,7 @@ import { LrTbStrategy } from './strategies/lr-tb.strategy';
 import { RlTbStrategy } from './strategies/rl-tb.strategy';
 import { TbLrStrategy } from './strategies/tb-lr.strategy';
 import { BtLrStrategy } from './strategies/bt-lr.strategy';
+import { SpiralStrategy } from './strategies/spiral.strategy';
 
 describe('ReadingOrderRegistry', () => {
   let registry: ReadingOrderRegistry;
@@ -57,5 +58,17 @@ describe('ReadingOrderRegistry', () => {
     const strategy = registry.getStrategy('BT-LR-ALT');
     expect(strategy).toBeInstanceOf(BtLrStrategy);
     expect(strategy.id).toBe('BT-LR-ALT');
+  });
+
+  it('resolves SPIRAL-IN to an inward SpiralStrategy', () => {
+    const strategy = registry.getStrategy('SPIRAL-IN');
+    expect(strategy).toBeInstanceOf(SpiralStrategy);
+    expect(strategy.id).toBe('SPIRAL-IN');
+  });
+
+  it('resolves SPIRAL-OUT to an outward SpiralStrategy', () => {
+    const strategy = registry.getStrategy('SPIRAL-OUT');
+    expect(strategy).toBeInstanceOf(SpiralStrategy);
+    expect(strategy.id).toBe('SPIRAL-OUT');
   });
 });

@@ -1,6 +1,6 @@
 # HexaRot Test Spec: Reading Order Domain
 
-Covers: FEAT-005 (ReadingOrderStrategy: LR-TB, RL-TB, TB-LR, BT-LR, alternate modifier).
+Covers: FEAT-005 (ReadingOrderStrategy: LR-TB, RL-TB, TB-LR, BT-LR, alternate modifier), FEAT-019 (spiral: SPIRAL-IN, SPIRAL-OUT).
 
 All tests in this document are **unit tests**. No database access, no filesystem.
 Each strategy is a pure function: given grid dimensions (in blocks), it returns an
@@ -97,7 +97,24 @@ describe('BtLrStrategy')
 
 ---
 
-## 6. Padding placement
+## 6. Spiral (FEAT-019)
+
+`SpiralStrategy` walks clockwise, ring by ring. SPIRAL-IN starts at the top-left
+corner and ends at the centre; SPIRAL-OUT is the exact reverse.
+
+- it exposes id "SPIRAL-IN" by default and "SPIRAL-OUT" when outward
+- it walks a 3x3 grid clockwise from the top-left corner to the centre
+- it walks a wide non-square grid (4x3), ending on its middle row
+- it walks a tall non-square grid (2x4), ending on its inner column
+- it walks single-row and single-column grids straight
+- SPIRAL-OUT is the exact reverse of SPIRAL-IN, centre to edge
+- it covers every block exactly once on square and non-square grids, both variants
+
+The registry resolves `SPIRAL-IN` and `SPIRAL-OUT` to `SpiralStrategy`.
+
+---
+
+## 7. Padding placement
 
 Padding blocks are always placed at the **end of the traversal sequence**, regardless
 of strategy. This is tested via the grid construction layer (see cipher.md), but the

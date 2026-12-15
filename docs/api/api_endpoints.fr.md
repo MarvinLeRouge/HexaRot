@@ -100,7 +100,8 @@ La réponse contient alors, à côté de `message` :
   "scrambled": ["0123...", "..."],
   "unrotated": ["7016...", "..."],
   "pivotBlockSize": 5,
-  "steps": [{ "x": 3, "y": 2, "angle": 90, "direction": "ccw" }]
+  "direction": "ccw",
+  "steps": [[3, 2, 1], [2, 2, 3]]
 }
 ```
 
@@ -109,13 +110,15 @@ La réponse contient alors, à côté de `message` :
   par case : le chiffre est un indice dans `palette`. Un nom de couleur
   coûterait environ 9 octets par case, un chiffre en coûte 1.
 - `steps` liste les rotations de blocs dans l'ordre où le décodage les
-  applique, `x` et `y` comptés en blocs. Chaque bloc est lu dans `scrambled`
-  (les blocs ne se chevauchent jamais), donc appliquer toutes les étapes donne
-  `unrotated`.
-- Mesuré pour un message de 29 000 caractères en taille small : environ 0,6 Mo
-  au pivot 255 (510 x 510 cases, 4 étapes), 0,7 Mo au pivot 5, 2,4 Mo au
-  pivot 2 et 8,5 Mo au pivot 1 (174 306 étapes). Les étapes dominent sur les
-  petits pivots, d'où un champ optionnel.
+  applique, chacune sous la forme `[x, y, indiceAngle]` : `x` et `y` comptés
+  en blocs, l'angle vaut `indiceAngle * 90` degrés, et `direction` (l'inverse
+  de celle de la clé) est commune à toutes les étapes. Chaque bloc est lu dans
+  `scrambled` (les blocs ne se chevauchent jamais), donc appliquer toutes les
+  étapes donne `unrotated`.
+- Mesuré pour un message de 29 000 caractères en taille small : environ
+  2,4 Mo au pivot 1 (174 306 étapes), 0,86 Mo au pivot 2, 0,45 Mo au pivot 5
+  et 0,57 Mo au pivot 255 (510 x 510 cases, 4 étapes). Les étapes dominent
+  sur les petits pivots, d'où un champ optionnel.
 
 ## `POST /correlation-score`
 

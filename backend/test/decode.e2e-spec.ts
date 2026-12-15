@@ -347,12 +347,16 @@ describe('POST /api/decode (e2e)', () => {
       const blocks =
         (body.scrambled.length / 5) * (body.scrambled[0].length / 5);
       expect(body.steps).toHaveLength(blocks);
-      expect(body.steps[0]).toEqual({
-        x: expect.any(Number) as number,
-        y: expect.any(Number) as number,
-        angle: expect.any(Number) as number,
-        direction: 'ccw',
-      });
+      expect(body.direction).toBe('ccw');
+      expect(
+        body.steps.every(
+          (step) =>
+            step.length === 3 &&
+            step.every(Number.isInteger) &&
+            step[2] >= 0 &&
+            step[2] <= 3,
+        ),
+      ).toBe(true);
     });
 
     it('gives the unrotated grid once every step is applied to the scrambled grid', async () => {
@@ -361,12 +365,13 @@ describe('POST /api/decode (e2e)', () => {
         scrambled,
         unrotated,
         steps,
+        direction,
         pivotBlockSize: size,
       } = res.body as Required<DecodeResponseBody>;
 
       const replayed = scrambled.map((row) => [...row]);
-      for (const { x, y, angle, direction } of steps) {
-        const turns = ((direction === 'cw' ? angle : 360 - angle) / 90) % 4;
+      for (const [x, y, angleIndex] of steps) {
+        const turns = (direction === 'cw' ? angleIndex : 4 - angleIndex) % 4;
         for (let dy = 0; dy < size; dy++) {
           for (let dx = 0; dx < size; dx++) {
             // Clockwise quarter turn: target (dy, dx) comes from (size-1-dx, dy).

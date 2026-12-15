@@ -15,6 +15,7 @@ import { SvgRenderer } from '../renderer/svg-renderer';
 import { HexahueAlphabet } from '../alphabet/hexahue-alphabet.service';
 import { MockAlphabet } from '../../test/utils/mock-alphabet';
 import { KeyCodec } from '../key/key-codec';
+import { HEXAHUE_COLOR_HEX } from '../renderer/palette';
 
 function makeServices() {
   const alphabet = new MockAlphabet();
@@ -156,6 +157,16 @@ describe('DecodeService', () => {
       );
       expect(result.unrotated).toHaveLength(rows.length);
       expect(result.unrotated).not.toEqual(rows);
+      expect(result.direction).toBe('ccw');
+      expect(result.steps?.[0]).toEqual([
+        expect.any(Number),
+        expect.any(Number),
+        expect.any(Number),
+      ]);
+    });
+
+    it('keeps the palette within 10 colours, since each case is one digit', () => {
+      expect(Object.keys(HEXAHUE_COLOR_HEX).length).toBeLessThanOrEqual(10);
     });
   });
 

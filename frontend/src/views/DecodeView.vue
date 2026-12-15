@@ -120,6 +120,7 @@ onUnmounted(() => {
           v-if="store.result && store.animation"
           :animation="store.animation"
           :halted="store.status === 'loading' || store.resultStale"
+          :busy="store.status === 'loading'"
         />
         <p
           v-if="store.status === 'idle'"

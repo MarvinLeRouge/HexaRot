@@ -311,6 +311,7 @@ automatically from Conventional Commits history.
 - Return the rotation plan on request (FEAT-017)
 - Animate the decoding block by block (FEAT-017)
 - Send compact animation steps (FEAT-017)
+- Read compact steps and keep the plan out of reactivity (FEAT-017)
 
 ### Miscellaneous
 

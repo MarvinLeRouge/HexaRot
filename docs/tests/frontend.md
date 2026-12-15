@@ -309,6 +309,7 @@ describe('useDecodeStore: animation')
 - it does not send `steps` when the "Animate" option is off
 - it keeps the animation data of a successful response
 - it clears the animation data when the response has no steps
+- it keeps the animation data out of Vue reactivity (markRaw)
 
 ```
 describe('DecodeAnimation')
@@ -325,6 +326,7 @@ describe('DecodeAnimation')
 - it announces the step counter in an aria-live region
 - its final frame equals the decoded (unrotated) grid
 - it stops the loop when halted (new submit, stale result) and on unmount
+- it disables every control while a new decode is loading
 
 ```
 describe('DecodeView: animation')

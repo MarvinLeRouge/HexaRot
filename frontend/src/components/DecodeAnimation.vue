@@ -9,6 +9,8 @@ const props = defineProps<{
   animation: DecodeAnimationData
   /** Stops playback, e.g. while a new decode runs or once the result is stale. */
   halted?: boolean
+  /** Disables every control, while a new decode is loading. */
+  busy?: boolean
 }>()
 
 const { t } = useI18n()
@@ -57,14 +59,14 @@ function fillCells(ctx: CanvasRenderingContext2D, rows: string[], x0: number, y0
 
 /** Paints a block as scrambled or undone, depending on whether its step is applied. */
 function drawStep(ctx: CanvasRenderingContext2D, index: number): void {
-  const { x, y }: DecodeStep = props.animation.steps[index]
+  const [x, y]: DecodeStep = props.animation.steps[index]
   const block = props.animation.pivotBlockSize
   const rows = index < current.value ? props.animation.unrotated : props.animation.scrambled
   fillCells(ctx, rows, x * block, y * block, block, block)
 }
 
 function outlineStep(ctx: CanvasRenderingContext2D, index: number): void {
-  const { x, y } = props.animation.steps[index]
+  const [x, y] = props.animation.steps[index]
   const blockPx = props.animation.pivotBlockSize * cellPx.value
   ctx.lineWidth = 2
   OUTLINE_COLORS.forEach((color, inset) => {
@@ -179,7 +181,7 @@ watch(
       <button
         type="button"
         class="decode-animation__previous btn-secondary"
-        :disabled="current === 0"
+        :disabled="busy || current === 0"
         @click="step(-1)"
       >
         {{ t('decode.animation.previous') }}
@@ -187,6 +189,7 @@ watch(
       <button
         type="button"
         class="decode-animation__toggle btn-primary"
+        :disabled="busy"
         @click="togglePlay"
       >
         {{ playing ? t('decode.animation.pause') : t('decode.animation.play') }}
@@ -194,7 +197,7 @@ watch(
       <button
         type="button"
         class="decode-animation__next btn-secondary"
-        :disabled="current === total"
+        :disabled="busy || current === total"
         @click="step(1)"
       >
         {{ t('decode.animation.next') }}
@@ -202,14 +205,17 @@ watch(
       <button
         type="button"
         class="decode-animation__end btn-secondary"
-        :disabled="current === total"
+        :disabled="busy || current === total"
         @click="skipToEnd"
       >
         {{ t('decode.animation.end') }}
       </button>
       <label class="decode-animation__speed">
         {{ t('decode.animation.speed.label') }}
-        <select v-model="speed">
+        <select
+          v-model="speed"
+          :disabled="busy"
+        >
           <option value="slow">{{ t('decode.animation.speed.slow') }}</option>
           <option value="normal">{{ t('decode.animation.speed.normal') }}</option>
           <option value="fast">{{ t('decode.animation.speed.fast') }}</option>

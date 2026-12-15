@@ -51,10 +51,11 @@ export const MOCK_DECODE_ANIMATION_RESPONSE = {
   scrambled: ['0123', '4567'],
   unrotated: ['5437', '1026'],
   pivotBlockSize: 2,
+  direction: 'ccw' as const,
   steps: [
-    { x: 1, y: 0, angle: 90 as const, direction: 'ccw' as const },
-    { x: 0, y: 0, angle: 180 as const, direction: 'ccw' as const },
-  ],
+    [1, 0, 1],
+    [0, 0, 2],
+  ] as [number, number, number][],
 }
 
 export const MOCK_KEY_GENERATE_RESPONSE = {

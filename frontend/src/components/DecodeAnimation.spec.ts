@@ -12,6 +12,7 @@ const PLAN: DecodeAnimationData = {
   scrambled: MOCK_DECODE_ANIMATION_RESPONSE.scrambled,
   unrotated: MOCK_DECODE_ANIMATION_RESPONSE.unrotated,
   pivotBlockSize: MOCK_DECODE_ANIMATION_RESPONSE.pivotBlockSize,
+  direction: MOCK_DECODE_ANIMATION_RESPONSE.direction,
   steps: MOCK_DECODE_ANIMATION_RESPONSE.steps,
 }
 
@@ -36,7 +37,7 @@ function setReducedMotion(matches: boolean) {
   window.matchMedia = vi.fn().mockReturnValue({ matches }) as unknown as typeof window.matchMedia
 }
 
-function mountAnimation(props: { animation?: DecodeAnimationData; halted?: boolean } = {}) {
+function mountAnimation(props: { animation?: DecodeAnimationData; halted?: boolean; busy?: boolean } = {}) {
   const i18n = createI18n({ legacy: false, locale: 'en', messages: { en } })
   return mount(DecodeAnimation, {
     props: { animation: PLAN, ...props },
@@ -179,7 +180,8 @@ describe('DecodeAnimation', () => {
         scrambled: ['0'.repeat(width)],
         unrotated: ['1'.repeat(width)],
         pivotBlockSize: 1,
-        steps: Array.from({ length: width }, (_, x) => ({ x, y: 0, angle: 90 as const, direction: 'cw' as const })),
+        direction: 'cw',
+        steps: Array.from({ length: width }, (_, x): [number, number, number] => [x, 0, 1]),
       },
     })
     await wrapper.find('select').setValue('fast')
@@ -226,6 +228,14 @@ describe('DecodeAnimation', () => {
     await vi.advanceTimersByTimeAsync(2000)
 
     expect(counter(wrapper).text()).toContain('0 / 2')
+  })
+
+  it('disables every control while a new decode is loading', () => {
+    const wrapper = mountAnimation({ halted: true, busy: true })
+
+    for (const control of wrapper.findAll('button, select')) {
+      expect(control.attributes('disabled')).toBeDefined()
+    }
   })
 
   it('stops the loop on unmount', () => {

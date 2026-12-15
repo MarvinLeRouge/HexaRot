@@ -310,6 +310,7 @@ automatically from Conventional Commits history.
 - Add inward and outward spiral reading orders (FEAT-019)
 - Return the rotation plan on request (FEAT-017)
 - Animate the decoding block by block (FEAT-017)
+- Send compact animation steps (FEAT-017)
 
 ### Miscellaneous
 

@@ -102,9 +102,11 @@ describe('POST /decode')
 **Animation steps (FEAT-017)**
 - it returns only `message` when `steps` is absent or false
 - it returns the palette, the scrambled and unrotated grids as palette index
-  rows, the pivot block size and one step per block when `steps` is true
+  rows, the pivot block size, the shared direction and one `[x, y, angleIndex]`
+  step per block when `steps` is true
 - the unrotated grid equals the scrambled grid with every step applied
 - it returns 400 when `steps` is not a boolean
+- the palette holds at most 10 colours, since each case is one digit (unit test)
 
 ---
 

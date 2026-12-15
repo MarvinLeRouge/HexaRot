@@ -6,6 +6,14 @@ import { rotateBlock, RotationAngle, RotationDirection } from './rotate-block';
 
 const ROTATION_ANGLES: RotationAngle[] = [0, 90, 180, 270];
 
+/** One pivot block rotation: block coordinates (in blocks), angle and direction. */
+export interface BlockStep {
+  x: number;
+  y: number;
+  angle: RotationAngle;
+  direction: RotationDirection;
+}
+
 /**
  * Applies (and inverts) the block-rotation step of the HexaRot cipher: the
  * grid is divided into pivotBlockSize x pivotBlockSize pivot blocks,
@@ -56,14 +64,37 @@ export class RotationEngine {
     );
   }
 
-  private applyToBlocks(
+  /**
+   * Lists the block rotations decode applies, in the order it applies them
+   * (reverse traversal order). Each step's x and y are in blocks, not cases,
+   * and each block is read from the untouched input grid, so replaying the
+   * steps one by one over the scrambled grid ends on the decoded grid.
+   */
+  planDecode(
+    grid: ColorGrid,
+    pivotBlockSize: number,
+    rotationSequence: RotationSequence,
+    direction: RotationDirection,
+    readingOrder: ReadingOrder,
+  ): BlockStep[] {
+    return this.planBlocks(
+      grid,
+      pivotBlockSize,
+      rotationSequence,
+      direction,
+      readingOrder,
+      true,
+    );
+  }
+
+  private planBlocks(
     grid: ColorGrid,
     pivotBlockSize: number,
     rotationSequence: RotationSequence,
     direction: RotationDirection,
     readingOrder: ReadingOrder,
     inverse: boolean,
-  ): ColorGrid {
+  ): BlockStep[] {
     if (!Number.isInteger(pivotBlockSize) || pivotBlockSize < 1) {
       throw new Error(
         `pivotBlockSize must be a positive integer, got ${pivotBlockSize}`,
@@ -83,7 +114,6 @@ export class RotationEngine {
     const strategy = this.readingOrderRegistry.getStrategy(readingOrder);
     const blockOrder = strategy.getBlockOrder(widthInBlocks, heightInBlocks);
 
-    const result: ColorGrid = grid.map((row) => [...row]);
     const effectiveDirection: RotationDirection = inverse
       ? direction === 'cw'
         ? 'ccw'
@@ -101,15 +131,37 @@ export class RotationEngine {
     const indices = [...blockOrder.keys()];
     const orderedIndices = inverse ? indices.toReversed() : indices;
 
-    for (const i of orderedIndices) {
-      const { x, y } = blockOrder[i];
-      const angle =
-        ROTATION_ANGLES[rotationSequence[i % rotationSequence.length]];
+    return orderedIndices.map((i) => ({
+      x: blockOrder[i].x,
+      y: blockOrder[i].y,
+      angle: ROTATION_ANGLES[rotationSequence[i % rotationSequence.length]],
+      direction: effectiveDirection,
+    }));
+  }
+
+  private applyToBlocks(
+    grid: ColorGrid,
+    pivotBlockSize: number,
+    rotationSequence: RotationSequence,
+    direction: RotationDirection,
+    readingOrder: ReadingOrder,
+    inverse: boolean,
+  ): ColorGrid {
+    const steps = this.planBlocks(
+      grid,
+      pivotBlockSize,
+      rotationSequence,
+      direction,
+      readingOrder,
+      inverse,
+    );
+    const result: ColorGrid = grid.map((row) => [...row]);
+
+    for (const { x, y, angle, direction: stepDirection } of steps) {
       const caseX = x * pivotBlockSize;
       const caseY = y * pivotBlockSize;
-
       const block = extractBlock(grid, caseX, caseY, pivotBlockSize);
-      const rotated = rotateBlock(block, angle, effectiveDirection);
+      const rotated = rotateBlock(block, angle, stepDirection);
       writeBlock(result, caseX, caseY, pivotBlockSize, rotated);
     }
 

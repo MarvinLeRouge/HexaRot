@@ -15,6 +15,7 @@ import { SvgRenderer } from '../renderer/svg-renderer';
 import { HexahueAlphabet } from '../alphabet/hexahue-alphabet.service';
 import { MockAlphabet } from '../../test/utils/mock-alphabet';
 import { KeyCodec } from '../key/key-codec';
+import { HEXAHUE_COLOR_HEX } from '../renderer/palette';
 
 function makeServices() {
   const alphabet = new MockAlphabet();
@@ -119,6 +120,53 @@ describe('DecodeService', () => {
         size: 'medium',
       });
       expect(result.message.startsWith('ABC')).toBe(true);
+    });
+  });
+
+  describe('animation steps (FEAT-017)', () => {
+    it('returns only the message when steps is not requested', async () => {
+      const { encodeService, decodeService } = makeServices();
+      const encoded = await encodeService.encode(BASE_ENCODE_DTO);
+
+      const result = await decodeService.decode({
+        cryptogram: encoded.png,
+        format: 'png',
+        key: encoded.key,
+      });
+
+      expect(result).toEqual({ message: result.message });
+    });
+
+    it('returns both grids as palette index rows and one step per block', async () => {
+      const { encodeService, decodeService } = makeServices();
+      const encoded = await encodeService.encode(BASE_ENCODE_DTO);
+
+      const result = await decodeService.decode({
+        cryptogram: encoded.svg,
+        format: 'svg',
+        key: encoded.key,
+        steps: true,
+      });
+
+      expect(result.palette).toContain('#ff00ff');
+      expect(result.pivotBlockSize).toBe(BASE_ENCODE_DTO.pivotBlockSize);
+      const rows = result.scrambled ?? [];
+      const size = result.pivotBlockSize ?? 0;
+      expect(result.steps).toHaveLength(
+        (rows.length / size) * (rows[0].length / size),
+      );
+      expect(result.unrotated).toHaveLength(rows.length);
+      expect(result.unrotated).not.toEqual(rows);
+      expect(result.direction).toBe('ccw');
+      expect(result.steps?.[0]).toEqual([
+        expect.any(Number),
+        expect.any(Number),
+        expect.any(Number),
+      ]);
+    });
+
+    it('keeps the palette within 10 colours, since each case is one digit', () => {
+      expect(Object.keys(HEXAHUE_COLOR_HEX).length).toBeLessThanOrEqual(10);
     });
   });
 

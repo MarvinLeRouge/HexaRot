@@ -88,6 +88,38 @@ plus gros cryptogramme que `POST /encode` peut produire (un SVG d'environ
 19 Mo). Un corps plus gros reçoit une 413. Toutes les autres routes sont limitées
 à 256 ko, de quoi accepter n'importe quel message valide.
 
+### Étapes d'animation (`steps: true`)
+
+Envoyer `"steps": true` renvoie aussi ce dont l'animation du décodage a besoin.
+La réponse contient alors, à côté de `message` :
+
+```json
+{
+  "message": "HELLO WORLD",
+  "palette": ["#ff00ff", "#ff0000", "#66ff00", "#ffff00", "#0000ff", "#00ffff", "#ffffff", "#000000", "#888888"],
+  "scrambled": ["0123...", "..."],
+  "unrotated": ["7016...", "..."],
+  "pivotBlockSize": 5,
+  "direction": "ccw",
+  "steps": [[3, 2, 1], [2, 2, 3]]
+}
+```
+
+- `scrambled` est la grille lue dans l'image et `unrotated` la grille une fois
+  toutes les étapes appliquées. Chacune est une chaîne par ligne, un chiffre
+  par case : le chiffre est un indice dans `palette`. Un nom de couleur
+  coûterait environ 9 octets par case, un chiffre en coûte 1.
+- `steps` liste les rotations de blocs dans l'ordre où le décodage les
+  applique, chacune sous la forme `[x, y, indiceAngle]` : `x` et `y` comptés
+  en blocs, l'angle vaut `indiceAngle * 90` degrés, et `direction` (l'inverse
+  de celle de la clé) est commune à toutes les étapes. Chaque bloc est lu dans
+  `scrambled` (les blocs ne se chevauchent jamais), donc appliquer toutes les
+  étapes donne `unrotated`.
+- Mesuré pour un message de 29 000 caractères en taille small : environ
+  2,4 Mo au pivot 1 (174 306 étapes), 0,86 Mo au pivot 2, 0,45 Mo au pivot 5
+  et 0,57 Mo au pivot 255 (510 x 510 cases, 4 étapes). Les étapes dominent
+  sur les petits pivots, d'où un champ optionnel.
+
 ## `POST /correlation-score`
 
 ```json

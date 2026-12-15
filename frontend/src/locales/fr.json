@@ -110,6 +110,23 @@
       "copy": "Copier",
       "copied": "Copié !",
       "copyError": "La copie a échoué"
+    },
+    "animation": {
+      "toggle": "Animer le décodage",
+      "title": "Décodage, bloc par bloc",
+      "canvasLabel": "Grille du cryptogramme de {width} x {height} cases, décodée un bloc à la fois ({total} blocs). Le message décodé est affiché en texte au-dessus.",
+      "counter": "Étape {current} / {total}",
+      "play": "Lecture",
+      "pause": "Pause",
+      "previous": "Étape précédente",
+      "next": "Étape suivante",
+      "end": "Aller à la fin",
+      "speed": {
+        "label": "Vitesse",
+        "slow": "Lente",
+        "normal": "Normale",
+        "fast": "Rapide"
+      }
     }
   },
   "key": {

@@ -1,9 +1,11 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { setActivePinia, createPinia } from 'pinia'
+import { isReactive } from 'vue'
 import { useDecodeStore } from './decode'
 import { ApiError } from '../api/client'
 import {
   MOCK_DECODE_RESPONSE,
+  MOCK_DECODE_ANIMATION_RESPONSE,
   MOCK_PNG_FILE,
   MOCK_SVG_FILE,
   TINY_PNG_BASE64,
@@ -55,6 +57,7 @@ describe('useDecodeStore', () => {
       cryptogram: TINY_PNG_BASE64,
       format: 'png',
       key: 'HR1·a1b2',
+      steps: true,
     })
   })
 
@@ -81,6 +84,7 @@ describe('useDecodeStore', () => {
       cryptogram: SVG_CRYPTOGRAM_CONTENT,
       format: 'svg',
       key: 'HR1·a1b2',
+      steps: true,
     })
   })
 
@@ -271,6 +275,63 @@ describe('useDecodeStore', () => {
       await store.submit()
 
       expect(store.resultStale).toBe(false)
+    })
+  })
+
+  describe('animation', () => {
+    it('does not send steps when the Animate option is off', async () => {
+      vi.mocked(postJson).mockResolvedValue(MOCK_DECODE_RESPONSE)
+      const store = useDecodeStore()
+      store.file = MOCK_PNG_FILE
+      store.keyInput = 'HR1·a1b2'
+      store.animate = false
+
+      await store.submit()
+
+      expect(vi.mocked(postJson).mock.calls[0][1]).not.toHaveProperty('steps')
+    })
+
+    it('keeps the animation data of a successful response', async () => {
+      vi.mocked(postJson).mockResolvedValue(MOCK_DECODE_ANIMATION_RESPONSE)
+      const store = useDecodeStore()
+      store.file = MOCK_PNG_FILE
+      store.keyInput = 'HR1·a1b2'
+
+      await store.submit()
+
+      expect(store.animation).toEqual({
+        palette: MOCK_DECODE_ANIMATION_RESPONSE.palette,
+        scrambled: MOCK_DECODE_ANIMATION_RESPONSE.scrambled,
+        unrotated: MOCK_DECODE_ANIMATION_RESPONSE.unrotated,
+        pivotBlockSize: 2,
+        direction: 'ccw',
+        steps: MOCK_DECODE_ANIMATION_RESPONSE.steps,
+      })
+    })
+
+    it('keeps the animation data out of Vue reactivity, since it can hold hundreds of thousands of steps', async () => {
+      vi.mocked(postJson).mockResolvedValue(MOCK_DECODE_ANIMATION_RESPONSE)
+      const store = useDecodeStore()
+      store.file = MOCK_PNG_FILE
+      store.keyInput = 'HR1·a1b2'
+
+      await store.submit()
+
+      expect(isReactive(store.animation)).toBe(false)
+      expect(isReactive(store.animation?.steps)).toBe(false)
+    })
+
+    it('clears the animation data when the response has no steps', async () => {
+      vi.mocked(postJson).mockResolvedValue(MOCK_DECODE_ANIMATION_RESPONSE)
+      const store = useDecodeStore()
+      store.file = MOCK_PNG_FILE
+      store.keyInput = 'HR1·a1b2'
+      await store.submit()
+
+      vi.mocked(postJson).mockResolvedValue(MOCK_DECODE_RESPONSE)
+      await store.submit()
+
+      expect(store.animation).toBeNull()
     })
   })
 })

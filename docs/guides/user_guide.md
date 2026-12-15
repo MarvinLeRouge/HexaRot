@@ -41,6 +41,14 @@ Decoding always processes the full grid; if the original message was shorter
 than the grid capacity, the padding characters decode as `?` and can be safely
 ignored, they carry no information about the original message length.
 
+With **Animate the decoding** checked (the default), the grid is drawn under
+the message and undone block by block: the block just turned back is outlined.
+Play/pause, previous and next step, skip to end and a speed choice (slow,
+normal, fast) control it. It starts on its own, or paused on the first step if
+your system asks for reduced motion. On very large grids, fast undoes several
+blocks per frame. Uncheck the option to skip the animation and get a smaller
+response.
+
 ## Key: generate or parse
 
 - **Generate**: pick encryption parameters without encoding a message, to get a

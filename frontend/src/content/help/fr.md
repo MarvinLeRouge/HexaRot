@@ -115,3 +115,9 @@ révéler de sa longueur. Le texte décodé peut donc se terminer par des
 caractères `?` : ils proviennent du remplissage aléatoire, et peuvent être nombreux avec
 une grande taille de bloc pivot. Tout emplacement qui ne correspond à aucun
 caractère est affiché sous la forme `?`.
+
+Avec **Animer le décodage** coché, HexaRot montre aussi la grille défaite un
+bloc à la fois, le bloc qui vient d'être retourné encadré. Vous pouvez la
+mettre en pause, avancer étape par étape, aller à la fin ou changer sa vitesse.
+Si votre système demande moins d'animations, elle attend sur la première étape
+que vous lanciez la lecture.

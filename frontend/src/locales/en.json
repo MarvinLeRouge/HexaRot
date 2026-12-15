@@ -110,6 +110,23 @@
       "copy": "Copy",
       "copied": "Copied!",
       "copyError": "Copy failed"
+    },
+    "animation": {
+      "toggle": "Animate the decoding",
+      "title": "Decoding, block by block",
+      "canvasLabel": "Cryptogram grid of {width} x {height} cases, decoded one block at a time ({total} blocks). The decoded message is shown as text above.",
+      "counter": "Step {current} / {total}",
+      "play": "Play",
+      "pause": "Pause",
+      "previous": "Previous step",
+      "next": "Next step",
+      "end": "Skip to end",
+      "speed": {
+        "label": "Speed",
+        "slow": "Slow",
+        "normal": "Normal",
+        "fast": "Fast"
+      }
     }
   },
   "key": {

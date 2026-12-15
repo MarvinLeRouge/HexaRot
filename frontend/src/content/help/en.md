@@ -108,3 +108,8 @@ gives away nothing about the message length. The decoded text may therefore
 end with `?` characters: they come from the random padding, and there can be many
 of them with a large pivot block size. Any character position that matches no
 character is shown as `?`.
+
+With **Animate the decoding** checked, HexaRot also shows the grid being undone
+one block at a time, the block just turned back outlined. You can pause it,
+step through it, skip to the end or change its speed. If your system asks for
+reduced motion, it waits on the first step until you press play.

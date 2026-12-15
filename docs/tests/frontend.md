@@ -2,7 +2,7 @@
 
 Covers: FEAT-014 (encode view), FEAT-015 (decode view), FEAT-016 (key view),
 their associated Pinia stores, FEAT-020 (French interface), FEAT-025 (help page), FEAT-031 (random rotation
-sequence) and FEAT-033 (rotation sequence editor).
+sequence), FEAT-033 (rotation sequence editor) and FEAT-017 (animated decoding).
 
 All tests in this document are **unit tests** using Vitest and Vue Test Utils.
 API calls are mocked with `vi.mock`, so no real HTTP requests are made.
@@ -299,6 +299,44 @@ describe('useKeyStore')
 
 ---
 
+## 10. Animated decoding (FEAT-017)
+
+```
+describe('useDecodeStore: animation')
+```
+
+- it asks for the animation steps by default (`steps: true`)
+- it does not send `steps` when the "Animate" option is off
+- it keeps the animation data of a successful response
+- it clears the animation data when the response has no steps
+- it keeps the animation data out of Vue reactivity (markRaw)
+
+```
+describe('DecodeAnimation')
+```
+
+- it draws the scrambled grid at step 0, with a text alternative on the canvas
+- it plays on its own when it receives a plan
+- it starts paused at step 0 under prefers-reduced-motion, and manual stepping still works
+- it pauses and resumes with the play/pause button
+- it goes forward and back one step with the next/previous buttons
+- it jumps to the last step with "skip to end"
+- it advances faster on "fast" than on "slow"
+- it advances several blocks per frame on "fast" above 2,000 blocks
+- it announces the step counter in an aria-live region
+- its final frame equals the decoded (unrotated) grid
+- it stops the loop when halted (new submit, stale result) and on unmount
+- it disables every control while a new decode is loading
+
+```
+describe('DecodeView: animation')
+```
+
+- it renders an "Animate" checkbox, checked by default
+- it shows the animation once a decode returns steps
+
+---
+
 ## Fixtures
 
 The following shared fixtures must be defined in `src/__fixtures__/frontend.fixtures.ts`:
@@ -306,6 +344,7 @@ The following shared fixtures must be defined in `src/__fixtures__/frontend.fixt
 - `MOCK_ENCODE_RESPONSE`: a realistic successful encode API response object
 - `MOCK_ENCODE_RESPONSE_WITH_WARNINGS`: encode response including warnings and unknownChars
 - `MOCK_DECODE_RESPONSE`: a successful decode API response object
+- `MOCK_DECODE_ANIMATION_RESPONSE`: a decode response with `steps: true` fields (palette, both grids, pivot size, steps)
 - `MOCK_KEY_GENERATE_RESPONSE`: a successful key generate response
 - `MOCK_KEY_PARSE_RESPONSE`: a successful key parse response with all fields populated
 - `MOCK_PNG_FILE`: a minimal File object with type 'image/png'

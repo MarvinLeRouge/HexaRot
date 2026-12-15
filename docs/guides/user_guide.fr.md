@@ -45,6 +45,15 @@ plus court que la capacité de la grille, les caractères de padding se décoden
 en `?` et peuvent être ignorés sans risque, ils ne portent aucune information
 sur la longueur du message original.
 
+Avec **Animer le décodage** coché (par défaut), la grille est dessinée sous le
+message et défaite bloc par bloc : le bloc qui vient d'être retourné est
+encadré. Lecture/pause, étape précédente et suivante, aller à la fin et un
+choix de vitesse (lente, normale, rapide) la pilotent. Elle démarre seule, ou
+en pause sur la première étape si votre système demande moins d'animations.
+Sur les très grandes grilles, la vitesse rapide défait plusieurs blocs par
+image. Décochez l'option pour sauter l'animation et recevoir une réponse plus
+légère.
+
 ## Key : générer ou analyser
 
 - **Générer** : choisir des paramètres de chiffrement sans encoder de message,

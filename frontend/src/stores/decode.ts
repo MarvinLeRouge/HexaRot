@@ -1,14 +1,35 @@
 import { defineStore } from 'pinia'
+import { markRaw } from 'vue'
 import { postJson, ApiError } from '../api/client'
 import { normalizeKeyInput } from '../utils/key-format'
 
 export type DecodeStatus = 'idle' | 'loading' | 'success' | 'error'
+
+/** One block rotation decode applies, as [x, y, angleIndex]: x and y in blocks, angle = angleIndex * 90 degrees. */
+export type DecodeStep = [number, number, number]
+
+/** What POST /decode returns with `steps: true`, besides the message. */
+export interface DecodeAnimationData {
+  /** Hex colours, indexed by the digits of the grid rows. */
+  palette: string[]
+  scrambled: string[]
+  unrotated: string[]
+  pivotBlockSize: number
+  /** Direction shared by every step. */
+  direction: 'cw' | 'ccw'
+  steps: DecodeStep[]
+}
+
+type DecodeResponse = { message: string } & Partial<DecodeAnimationData>
 
 interface DecodeState {
   file: File | null
   keyInput: string
   status: DecodeStatus
   result: string | null
+  /** Ask the server for the animation steps. */
+  animate: boolean
+  animation: DecodeAnimationData | null
   resultStale: boolean
   errorMessage: string | null
   errorCode: 'tooLarge' | 'network' | 'unknown' | null
@@ -20,6 +41,8 @@ function initialState(): DecodeState {
     keyInput: '',
     status: 'idle',
     result: null,
+    animate: true,
+    animation: null,
     resultStale: false,
     errorMessage: null,
     errorCode: null,
@@ -69,12 +92,18 @@ export const useDecodeStore = defineStore('decode', {
         const format = detectFormat(file)
         const cryptogram = format === 'png' ? await readFileAsBase64(file) : await readFileAsText(file)
 
-        const response = await postJson<{ message: string }>('/decode', {
+        const { message, palette, scrambled, unrotated, pivotBlockSize, direction, steps } = await postJson<DecodeResponse>('/decode', {
           cryptogram,
           format,
           key: normalizeKeyInput(this.keyInput),
+          ...(this.animate && { steps: true }),
         })
-        this.result = response.message
+        this.result = message
+        // markRaw: a plan can hold hundreds of thousands of steps, Vue must not proxy them.
+        this.animation =
+          palette && scrambled && unrotated && pivotBlockSize && direction && steps
+            ? markRaw({ palette, scrambled, unrotated, pivotBlockSize, direction, steps })
+            : null
         this.resultStale = false
         this.status = 'success'
       } catch (err) {

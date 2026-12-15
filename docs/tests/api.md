@@ -1,7 +1,7 @@
 # HexaRot Test Spec: API Domain
 
 Covers: FEAT-011 (POST /encode), FEAT-012 (POST /decode), FEAT-013 (POST /key/generate,
-POST /key/parse).
+POST /key/parse) and FEAT-017 (decode animation steps).
 
 All tests in this document are **integration tests**. They use the NestJS testing module
 and supertest. They run against a real, seeded PostgreSQL test database (full Hexahue
@@ -98,6 +98,13 @@ describe('POST /decode')
 - it keeps a small limit on other routes
 - it accepts any maximum-length message on encode, even one JSON escapes to
   6 bytes per character
+
+**Animation steps (FEAT-017)**
+- it returns only `message` when `steps` is absent or false
+- it returns the palette, the scrambled and unrotated grids as palette index
+  rows, the pivot block size and one step per block when `steps` is true
+- the unrotated grid equals the scrambled grid with every step applied
+- it returns 400 when `steps` is not a boolean
 
 ---
 

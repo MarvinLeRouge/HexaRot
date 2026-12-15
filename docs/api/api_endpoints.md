@@ -86,6 +86,34 @@ cryptogram `POST /encode` can produce (an SVG of about 19 MB). A larger body
 gets a 413. Every other route is limited to 256 kB, enough for any accepted
 message.
 
+### Animation steps (`steps: true`)
+
+Send `"steps": true` to also get what the decoding animation needs. The
+response then carries, next to `message`:
+
+```json
+{
+  "message": "HELLO WORLD",
+  "palette": ["#ff00ff", "#ff0000", "#66ff00", "#ffff00", "#0000ff", "#00ffff", "#ffffff", "#000000", "#888888"],
+  "scrambled": ["0123...", "..."],
+  "unrotated": ["7016...", "..."],
+  "pivotBlockSize": 5,
+  "steps": [{ "x": 3, "y": 2, "angle": 90, "direction": "ccw" }]
+}
+```
+
+- `scrambled` is the grid read from the image and `unrotated` the grid once
+  every step is applied. Each is one string per row, one digit per case: the
+  digit is an index into `palette`. Colour names would cost about 9 bytes per
+  case; a digit costs 1.
+- `steps` lists the block rotations in the order decode applies them, `x` and
+  `y` counted in blocks. Each block is read from `scrambled` (blocks never
+  overlap), so applying every step gives `unrotated`.
+- Measured for a 29,000-character message at size small: about 0.6 MB at
+  pivot 255 (510 x 510 cases, 4 steps), 0.7 MB at pivot 5, 2.4 MB at pivot 2
+  and 8.5 MB at pivot 1 (174,306 steps). The steps dominate on small pivots,
+  which is why the field stays opt-in.
+
 ## `POST /correlation-score`
 
 ```json

@@ -310,4 +310,81 @@ describe('POST /api/decode (e2e)', () => {
       expect(res.status).not.toBe(413);
     });
   });
+
+  describe('animation steps (FEAT-017)', () => {
+    async function decodeWith(steps?: unknown) {
+      const encoded = await encode({ ...BASE_ENCODE_BODY, message: 'HELLO' });
+      return request(app.getHttpServer()).post('/api/decode').send({
+        cryptogram: encoded.png,
+        format: 'png',
+        key: encoded.key,
+        steps,
+      });
+    }
+
+    it.each([undefined, false])(
+      'returns only the message when steps is %s',
+      async (steps) => {
+        const res = await decodeWith(steps);
+
+        expect(res.status).toBe(200);
+        expect(Object.keys(res.body as object)).toEqual(['message']);
+      },
+    );
+
+    it('returns the palette, both grids, the pivot block size and one step per block', async () => {
+      const res = await decodeWith(true);
+
+      expect(res.status).toBe(200);
+      const body = res.body as Required<DecodeResponseBody>;
+      expect(body.message.startsWith('HELLO')).toBe(true);
+      expect(body.pivotBlockSize).toBe(5);
+      expect(body.palette.every((hex) => /^#[0-9a-f]{6}$/.test(hex))).toBe(
+        true,
+      );
+      expect(body.scrambled.every((row) => /^[0-8]+$/.test(row))).toBe(true);
+      expect(body.unrotated).toHaveLength(body.scrambled.length);
+      const blocks =
+        (body.scrambled.length / 5) * (body.scrambled[0].length / 5);
+      expect(body.steps).toHaveLength(blocks);
+      expect(body.steps[0]).toEqual({
+        x: expect.any(Number) as number,
+        y: expect.any(Number) as number,
+        angle: expect.any(Number) as number,
+        direction: 'ccw',
+      });
+    });
+
+    it('gives the unrotated grid once every step is applied to the scrambled grid', async () => {
+      const res = await decodeWith(true);
+      const {
+        scrambled,
+        unrotated,
+        steps,
+        pivotBlockSize: size,
+      } = res.body as Required<DecodeResponseBody>;
+
+      const replayed = scrambled.map((row) => [...row]);
+      for (const { x, y, angle, direction } of steps) {
+        const turns = ((direction === 'cw' ? angle : 360 - angle) / 90) % 4;
+        for (let dy = 0; dy < size; dy++) {
+          for (let dx = 0; dx < size; dx++) {
+            // Clockwise quarter turn: target (dy, dx) comes from (size-1-dx, dy).
+            let [sy, sx] = [dy, dx];
+            for (let t = 0; t < turns; t++) [sy, sx] = [size - 1 - sx, sy];
+            replayed[y * size + dy][x * size + dx] =
+              scrambled[y * size + sy][x * size + sx];
+          }
+        }
+      }
+
+      expect(replayed.map((row) => row.join(''))).toEqual(unrotated);
+    });
+
+    it('returns 400 when steps is not a boolean', async () => {
+      const res = await decodeWith('yes');
+
+      expect(res.status).toBe(400);
+    });
+  });
 });

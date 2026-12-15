@@ -122,6 +122,43 @@ describe('DecodeService', () => {
     });
   });
 
+  describe('animation steps (FEAT-017)', () => {
+    it('returns only the message when steps is not requested', async () => {
+      const { encodeService, decodeService } = makeServices();
+      const encoded = await encodeService.encode(BASE_ENCODE_DTO);
+
+      const result = await decodeService.decode({
+        cryptogram: encoded.png,
+        format: 'png',
+        key: encoded.key,
+      });
+
+      expect(result).toEqual({ message: result.message });
+    });
+
+    it('returns both grids as palette index rows and one step per block', async () => {
+      const { encodeService, decodeService } = makeServices();
+      const encoded = await encodeService.encode(BASE_ENCODE_DTO);
+
+      const result = await decodeService.decode({
+        cryptogram: encoded.svg,
+        format: 'svg',
+        key: encoded.key,
+        steps: true,
+      });
+
+      expect(result.palette).toContain('#ff00ff');
+      expect(result.pivotBlockSize).toBe(BASE_ENCODE_DTO.pivotBlockSize);
+      const rows = result.scrambled ?? [];
+      const size = result.pivotBlockSize ?? 0;
+      expect(result.steps).toHaveLength(
+        (rows.length / size) * (rows[0].length / size),
+      );
+      expect(result.unrotated).toHaveLength(rows.length);
+      expect(result.unrotated).not.toEqual(rows);
+    });
+  });
+
   describe('errors', () => {
     it('throws BadRequestException when key is malformed', async () => {
       const { decodeService } = makeServices();

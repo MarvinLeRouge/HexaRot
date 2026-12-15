@@ -1,6 +1,6 @@
 # HexaRot Test Spec: Rotation Domain
 
-Covers: FEAT-007 (block rotation engine) and FEAT-032 (variable-length sequences).
+Covers: FEAT-007 (block rotation engine), FEAT-032 (variable-length sequences) and FEAT-017 (decode plan).
 
 All tests in this document are **unit tests**. No database access, no filesystem.
 The rotation engine operates on pure 2D colour grids, with no alphabet or key dependency
@@ -100,6 +100,20 @@ describe('RotationEngine variable-length sequences (FEAT-032)')
 - it gives the same grid for a ccw sequence and its (4 - a) % 4 cw rewrite
 - it recovers the original grid with a 7-angle sequence with repeated angles
 - it recovers the original grid with a 32-angle sequence, longer than the block count
+
+---
+
+## 5. Decode plan (FEAT-017)
+
+```
+describe('RotationEngine.planDecode')
+```
+
+- it returns one step per pivot block, in the order decode applies them
+- for every reading order (spirals included), applying the steps one by one to
+  the scrambled grid, each block read from the untouched scrambled grid, gives
+  the grid returned by decode
+- it gives every step the inverse direction of the key's direction
 
 ---
 

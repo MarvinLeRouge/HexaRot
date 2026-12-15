@@ -2,6 +2,7 @@ import { ColorGrid } from '../shared/types';
 import { RotationEngine } from './rotation-engine';
 import { rotateBlock } from './rotate-block';
 import { ReadingOrderRegistry } from '../reading-order/reading-order.registry';
+import { READING_ORDERS } from '../key/key-codec';
 import {
   SAMPLE_FULL_GRID,
   extractRegion,
@@ -302,5 +303,54 @@ describe('RotationEngine input validation', () => {
     expect(() =>
       engine.encode(SAMPLE_FULL_GRID, 5, [4, 0, 0, 0], 'cw', 'LR-TB'),
     ).toThrow();
+  });
+});
+
+describe('RotationEngine.planDecode', () => {
+  const engine = new RotationEngine(new ReadingOrderRegistry());
+  // 4 x 3 blocks of 2 x 2 cases, every case distinct.
+  const scrambled: ColorGrid = Array.from({ length: 6 }, (_, row) =>
+    Array.from({ length: 8 }, (_, col) => `c${row}-${col}`),
+  );
+  const sequence = [1, 3, 0, 2, 2, 1];
+
+  it('returns one step per pivot block, in the order decode applies them', () => {
+    const steps = engine.planDecode(scrambled, 2, sequence, 'cw', 'LR-TB');
+
+    expect(steps).toHaveLength(12);
+    expect(steps[0]).toEqual({ x: 3, y: 2, angle: 90, direction: 'ccw' });
+    expect(steps[11]).toEqual({ x: 0, y: 0, angle: 90, direction: 'ccw' });
+  });
+
+  it.each(READING_ORDERS)(
+    'gives the decode grid once every step is applied, for %s',
+    (readingOrder) => {
+      const steps = engine.planDecode(
+        scrambled,
+        2,
+        sequence,
+        'cw',
+        readingOrder,
+      );
+      const replayed = scrambled.map((row) => [...row]);
+      for (const { x, y, angle, direction } of steps) {
+        const block = extractRegion(scrambled, x * 2, y * 2, 2, 2);
+        rotateBlock(block, angle, direction).forEach((row, dy) =>
+          row.forEach((cell, dx) => {
+            replayed[y * 2 + dy][x * 2 + dx] = cell;
+          }),
+        );
+      }
+
+      expect(replayed).toEqual(
+        engine.decode(scrambled, 2, sequence, 'cw', readingOrder),
+      );
+    },
+  );
+
+  it("gives every step the inverse of the key's direction", () => {
+    const steps = engine.planDecode(scrambled, 2, sequence, 'ccw', 'LR-TB');
+
+    expect(steps.every((step) => step.direction === 'cw')).toBe(true);
   });
 });

@@ -1,4 +1,5 @@
 import {
+  IsBoolean,
   IsString,
   IsNotEmpty,
   IsIn,
@@ -28,4 +29,13 @@ export class DecodeRequestDto {
    */
   @IsOptional()
   size?: unknown;
+
+  /**
+   * When true, the response also carries what the frontend needs to animate
+   * the decoding block by block (FEAT-017). Off by default: it multiplies the
+   * response size.
+   */
+  @IsOptional()
+  @IsBoolean()
+  steps?: boolean;
 }

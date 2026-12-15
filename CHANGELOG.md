@@ -308,6 +308,7 @@ automatically from Conventional Commits history.
 - Reject a rotation sequence that leaves every block unrotated
 - Edit a variable-length rotation sequence without a direction control
 - Add inward and outward spiral reading orders (FEAT-019)
+- Return the rotation plan on request (FEAT-017)
 
 ### Miscellaneous
 

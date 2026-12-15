@@ -7,6 +7,7 @@ import { useDecodeStore } from '../stores/decode'
 import en from '../locales/en.json'
 import {
   MOCK_DECODE_RESPONSE,
+  MOCK_DECODE_ANIMATION_RESPONSE,
   MOCK_PNG_FILE,
   MOCK_SVG_FILE,
   MALFORMED_KEY,
@@ -115,7 +116,7 @@ describe('DecodeView', () => {
       await vi.waitFor(() =>
         expect(postJson).toHaveBeenCalledWith(
           '/decode',
-          { cryptogram: expect.any(String), format: 'png', key: 'HR1·a1b2' },
+          { cryptogram: expect.any(String), format: 'png', key: 'HR1·a1b2', steps: true },
         ),
       )
     })
@@ -158,6 +159,29 @@ describe('DecodeView', () => {
 
       expect(wrapper.find('.decode-view__output-loading').exists()).toBe(true)
       expect(wrapper.find('.decode-view__output-empty').exists()).toBe(false)
+    })
+  })
+
+  describe('animation (FEAT-017)', () => {
+    it('renders an Animate checkbox, checked by default, bound to the store', async () => {
+      const wrapper = mountView()
+      const checkbox = wrapper.find<HTMLInputElement>('input[type="checkbox"]')
+
+      expect(checkbox.element.checked).toBe(true)
+      await checkbox.setValue(false)
+      expect(useDecodeStore().animate).toBe(false)
+    })
+
+    it('shows the animation once a decode returns steps', async () => {
+      vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null)
+      vi.mocked(postJson).mockResolvedValue(MOCK_DECODE_ANIMATION_RESPONSE)
+      const wrapper = mountView()
+      await selectFile(wrapper, MOCK_PNG_FILE)
+      await wrapper.find('input[type="text"]').setValue('HR1·a1b2')
+
+      await wrapper.find('form').trigger('submit')
+
+      await vi.waitFor(() => expect(wrapper.find('.decode-animation').exists()).toBe(true))
     })
   })
 

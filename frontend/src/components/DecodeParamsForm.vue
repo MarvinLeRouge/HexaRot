@@ -57,6 +57,14 @@ function handleSubmit(): void {
       {{ keyFormatError }}
     </p>
 
+    <label class="decode-params-form__checkbox">
+      <input
+        v-model="store.animate"
+        type="checkbox"
+      >
+      {{ t('decode.animation.toggle') }}
+    </label>
+
     <button
       type="submit"
       class="decode-params-form__submit btn-primary"
@@ -81,6 +89,12 @@ function handleSubmit(): void {
   display: flex;
   flex-direction: column;
   gap: 4px;
+}
+
+.decode-params-form__checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .decode-params-form__error {

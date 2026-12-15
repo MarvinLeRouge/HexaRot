@@ -4,11 +4,34 @@ import { normalizeKeyInput } from '../utils/key-format'
 
 export type DecodeStatus = 'idle' | 'loading' | 'success' | 'error'
 
+/** One block rotation decode applies, x and y in blocks. */
+export interface DecodeStep {
+  x: number
+  y: number
+  angle: 0 | 90 | 180 | 270
+  direction: 'cw' | 'ccw'
+}
+
+/** What POST /decode returns with `steps: true`, besides the message. */
+export interface DecodeAnimationData {
+  /** Hex colours, indexed by the digits of the grid rows. */
+  palette: string[]
+  scrambled: string[]
+  unrotated: string[]
+  pivotBlockSize: number
+  steps: DecodeStep[]
+}
+
+type DecodeResponse = { message: string } & Partial<DecodeAnimationData>
+
 interface DecodeState {
   file: File | null
   keyInput: string
   status: DecodeStatus
   result: string | null
+  /** Ask the server for the animation steps. */
+  animate: boolean
+  animation: DecodeAnimationData | null
   resultStale: boolean
   errorMessage: string | null
   errorCode: 'tooLarge' | 'network' | 'unknown' | null
@@ -20,6 +43,8 @@ function initialState(): DecodeState {
     keyInput: '',
     status: 'idle',
     result: null,
+    animate: true,
+    animation: null,
     resultStale: false,
     errorMessage: null,
     errorCode: null,
@@ -69,12 +94,17 @@ export const useDecodeStore = defineStore('decode', {
         const format = detectFormat(file)
         const cryptogram = format === 'png' ? await readFileAsBase64(file) : await readFileAsText(file)
 
-        const response = await postJson<{ message: string }>('/decode', {
+        const { message, palette, scrambled, unrotated, pivotBlockSize, steps } = await postJson<DecodeResponse>('/decode', {
           cryptogram,
           format,
           key: normalizeKeyInput(this.keyInput),
+          ...(this.animate && { steps: true }),
         })
-        this.result = response.message
+        this.result = message
+        this.animation =
+          palette && scrambled && unrotated && pivotBlockSize && steps
+            ? { palette, scrambled, unrotated, pivotBlockSize, steps }
+            : null
         this.resultStale = false
         this.status = 'success'
       } catch (err) {

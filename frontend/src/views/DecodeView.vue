@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { useDecodeStore } from '../stores/decode'
 import { revealResult } from '../utils/reveal-result'
 import DecodeParamsForm from '../components/DecodeParamsForm.vue'
+import DecodeAnimation from '../components/DecodeAnimation.vue'
 
 const store = useDecodeStore()
 const { t } = useI18n()
@@ -115,6 +116,11 @@ onUnmounted(() => {
             </button>
           </div>
         </div>
+        <DecodeAnimation
+          v-if="store.result && store.animation"
+          :animation="store.animation"
+          :halted="store.status === 'loading' || store.resultStale"
+        />
         <p
           v-if="store.status === 'idle'"
           class="decode-view__output-empty"

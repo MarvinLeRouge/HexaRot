@@ -44,6 +44,19 @@ export const MOCK_DECODE_RESPONSE = {
   message: 'HELLO WORLD',
 }
 
+// 4 x 2 cases, pivot 2: two blocks, undone right block first.
+export const MOCK_DECODE_ANIMATION_RESPONSE = {
+  message: 'HELLO WORLD',
+  palette: ['#ff00ff', '#ff0000', '#66ff00', '#ffff00', '#0000ff', '#00ffff', '#ffffff', '#000000', '#888888'],
+  scrambled: ['0123', '4567'],
+  unrotated: ['5437', '1026'],
+  pivotBlockSize: 2,
+  steps: [
+    { x: 1, y: 0, angle: 90 as const, direction: 'ccw' as const },
+    { x: 0, y: 0, angle: 180 as const, direction: 'ccw' as const },
+  ],
+}
+
 export const MOCK_KEY_GENERATE_RESPONSE = {
   key: 'HR1·035X',
 }

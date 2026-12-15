@@ -21,7 +21,7 @@
 ## V2
 
 - ✅ Interface française (i18n)
-- ⬜ Mode de décodage animé
+- ✅ Mode de décodage animé
 - ✅ Ordre de lecture en spirale (vers le centre et vers l'extérieur, clés V3)
 - ✅ Score de corrélation (endpoint API)
 - ✅ Authentification utilisateur

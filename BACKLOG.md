@@ -3372,3 +3372,28 @@ Found by the FEAT-032 security review.
 tests on the helper and the service (both modes), an e2e test on
 POST /encode, API docs in English and French.
 <!-- ITEM:END -->
+
+<!-- ITEM:BEGIN -->
+### [CHORE-017] Standard pull request template and PR title rule
+
+- **type:** chore
+- **id:** CHORE-017
+- **milestone:** v2
+- **status:** done
+- **priority:** low
+- **domain:** infra
+- **complexity:** XS
+- **parent:** ~
+- **depends-on:** ~
+- **learning:** ~
+- **labels:** [chore, domain:infra, priority:low, milestone:v2]
+
+#### Description
+
+Replace the repository pull request template with the portfolio standard one (title rule, Summary, After merge, Test plan) and document the PR title and description rules in CONTRIBUTING (English and French).
+
+#### Acceptance criteria
+
+- `.github/pull_request_template.md` matches `project-templates/components/github/pull_request_template.md`
+- CONTRIBUTING.md and its French version have a Pull requests section with the title rule
+<!-- ITEM:END -->

@@ -478,6 +478,11 @@ automatically from Conventional Commits history.
 - Bump vue in /frontend in the vue group
 - Bump the npm-minor-patch group in /backend with 11 updates
 - Bump the npm-minor-patch group across 1 directory with 9 updates
+- Bump the npm-minor-patch group across 1 directory with 10 updates
+- Bump the npm-minor-patch group across 1 directory with 12 updates
+- Bump lint-staged
+- Bump actions/setup-node
+- Bump terser from 5.46.1 to 5.51.4 in /backend
 
 ### Refactoring
 

@@ -57,6 +57,7 @@
 - [x] CI-010 - Run backlog syncs one at a time (no duplicate issues), and keep the oldest issue when the Track workflows find several
 - [x] DOCS-003 - Add the missing Build, Push & Deploy secrets section to the French CONTRIBUTING
 - [x] CI-011 - Run one deploy at a time (concurrency group), so two close merges no longer remove each other's containers
+- [x] CHORE-017 - Standard pull request template and PR title rule in CONTRIBUTING
 
 ---
 

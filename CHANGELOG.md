@@ -309,8 +309,8 @@ automatically from Conventional Commits history.
 - Edit a variable-length rotation sequence without a direction control
 - Add inward and outward spiral reading orders (FEAT-019)
 - Return the rotation plan on request (FEAT-017)
-- Animate the decoding block by block (FEAT-017)
 - Send compact animation steps (FEAT-017)
+- Animate the decoding block by block (FEAT-017)
 - Read compact steps and keep the plan out of reactivity (FEAT-017)
 
 ### Miscellaneous
@@ -442,6 +442,7 @@ automatically from Conventional Commits history.
 - Update CHANGELOG.md (#352)
 - Update CHANGELOG.md (#357)
 - Update CHANGELOG.md (#362)
+- Adopt the standard pull request template (CHORE-017)
 
 ### Other
 

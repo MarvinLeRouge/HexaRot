@@ -58,6 +58,7 @@
 - [x] DOCS-003 - Add the missing Build, Push & Deploy secrets section to the French CONTRIBUTING
 - [x] CI-011 - Run one deploy at a time (concurrency group), so two close merges no longer remove each other's containers
 - [x] CHORE-017 - Standard pull request template and PR title rule in CONTRIBUTING
+- [x] CHORE-018 - Ignore a gitleaks false positive in the Git history (placeholder token from the default NestJS README, not a real leak)
 
 ---
 

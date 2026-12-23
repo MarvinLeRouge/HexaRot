@@ -63,6 +63,7 @@
 - [x] CHORE-020 - Retirer npm des images de dev pour éliminer leurs dernières CVE
 - [x] TEST-007 - Ajouter des tests navigateur Playwright sur les parcours principaux, lancés en CI
 - [x] CI-012 - Corriger les injections shell des workflows Track, et leurs alertes actionlint
+- [x] CHORE-021 - Exécuter les quatre images de conteneurs avec un utilisateur non root
 
 ---
 

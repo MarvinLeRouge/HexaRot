@@ -13,6 +13,7 @@ RUN npm ci \
   && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 ENV PATH=/app/node_modules/.bin:$PATH
 COPY . .
+USER node
 CMD ["nest", "start", "--watch"]
 
 # ─── build — compile TypeScript to dist/ ───────────────────────────────────
@@ -36,4 +37,5 @@ ENV PATH=/app/node_modules/.bin:$PATH
 COPY --from=build /app/dist ./dist
 COPY prisma.config.ts ./prisma.config.ts
 EXPOSE 3000
+USER node
 CMD ["node", "dist/src/main"]

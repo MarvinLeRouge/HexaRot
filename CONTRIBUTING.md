@@ -26,6 +26,11 @@ docker compose up
 - Backend API: `http://hexarot.marvinlerouge.local/api/...`
 - PostgreSQL remains reachable directly at `127.0.0.1:5433` for local tooling (Prisma Studio, `psql`) - it is not routed through Traefik.
 
+The dev containers run as uid 1000, the usual first user on Linux, and the backend one writes its build output to `backend/`:
+
+- **Stack created before the containers stopped running as root**: run `sudo chown -R "$(id -u):$(id -g)" backend/dist`, then `docker compose up --build -V` once (`-V` renews the `node_modules` volumes, the database is kept).
+- **Your uid is not 1000** (check with `id -u`): run `setfacl -R -m u:1000:rwX,d:u:1000:rwX,d:u:$(id -u):rwX backend` once, so that both you and the container can write there.
+
 ### Backend only
 
 ```bash

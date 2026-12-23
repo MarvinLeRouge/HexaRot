@@ -3420,3 +3420,29 @@ Not a real leak: gitleaks flags `backend/README.md:5` in commit `68e9683`, a pla
 - [x] `.gitleaksignore` lists only the fingerprint of this finding
 - [x] A full history scan with gitleaks reports no leak
 <!-- ITEM:END -->
+
+<!-- ITEM:BEGIN -->
+### [CHORE-019] Fix the container image vulnerabilities
+
+- **type:** chore
+- **id:** CHORE-019
+- **milestone:** v2
+- **status:** done
+- **priority:** high
+- **domain:** infra
+- **complexity:** S
+- **parent:** ~
+- **depends-on:** ~
+- **learning:** ~
+- **labels:** [chore, domain:infra, priority:high, milestone:v2]
+
+#### Description
+Without a `.dockerignore`, `COPY . .` overwrote the clean `npm ci` install with the host `node_modules`, so local images kept the critical `cross-spawn` 7.0.6 despite a fixed lockfile (CI builds were not affected). Other findings came from outdated Alpine packages, the npm bundled in the Node image, and `mysql2` (pulled by Prisma, unused here).
+
+Known remainder: the dev images need npm, whose bundled `tar` and `promzard` have no fixed npm release yet.
+
+#### Acceptance criteria
+- [x] The host `node_modules` and `.env` files are never copied into an image
+- [x] Production images have no HIGH or CRITICAL CVE in a Trivy scan
+- [x] Migrations, seed and startup work in the production backend image without npm
+<!-- ITEM:END -->

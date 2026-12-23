@@ -445,6 +445,7 @@ automatically from Conventional Commits history.
 - Adopt the standard pull request template (CHORE-017)
 - Update CHANGELOG.md (#379)
 - Ignore gitleaks false positive (CHORE-018)
+- Fix container image vulnerabilities (CHORE-019)
 
 ### Other
 

@@ -166,7 +166,7 @@ These secrets grant SSH access to the production server and control public routi
 
 ### VPS environment files
 
-Separately from the repository secrets above, the deploy step's seed run (`npx prisma db seed`, see `backend/prisma/seed.ts`) reads two variables from the backend service's own env files on the VPS. Add them to `shared/env/secrets.env` (never `app.env`, since these are credentials):
+Separately from the repository secrets above, the deploy step's seed run (`prisma db seed`, see `backend/prisma/seed.ts`) reads two variables from the backend service's own env files on the VPS. Add them to `shared/env/secrets.env` (never `app.env`, since these are credentials):
 
 | Variable | Purpose |
 |---|---|

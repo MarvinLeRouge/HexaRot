@@ -60,6 +60,7 @@
 - [x] CHORE-017 - Standard pull request template and PR title rule in CONTRIBUTING
 - [x] CHORE-018 - Ignore a gitleaks false positive in the Git history (placeholder token from the default NestJS README, not a real leak)
 - [x] CHORE-019 - Fix the container image CVEs: `.dockerignore` files, Alpine security upgrades, no npm in the backend production image, `mysql2` override
+- [x] CHORE-020 - Remove npm from the dev images to clear their remaining CVEs
 
 ---
 

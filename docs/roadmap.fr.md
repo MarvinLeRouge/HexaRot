@@ -60,6 +60,7 @@
 - [x] CHORE-017 - Modèle de pull request standard et règle de titre de PR dans CONTRIBUTING
 - [x] CHORE-018 - Ignorer un faux positif gitleaks dans l'historique Git (jeton factice du README NestJS par défaut, pas une vraie fuite)
 - [x] CHORE-019 - Corriger les CVE des images de conteneurs : fichiers `.dockerignore`, mises à jour de sécurité Alpine, npm retiré de l'image backend de production, override `mysql2`
+- [x] CHORE-020 - Retirer npm des images de dev pour éliminer leurs dernières CVE
 
 ---
 

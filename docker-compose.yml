@@ -25,10 +25,10 @@ services:
     # Mirrors the production deploy (migrate, then seed). An empty SEED_ADMIN_PASSWORD skips the seed;
     # a placeholder one makes the seed fail and the backend not start, like a placeholder JWT_SECRET
     command: >
-      sh -c 'npx prisma migrate deploy
-      && if [ -n "$$SEED_ADMIN_PASSWORD" ]; then npx prisma db seed;
+      sh -c 'prisma migrate deploy
+      && if [ -n "$$SEED_ADMIN_PASSWORD" ]; then prisma db seed;
       else echo "SEED_ADMIN_PASSWORD is empty, skipping prisma db seed"; fi
-      && npm run start:dev'
+      && nest start --watch'
     volumes:
       - ./backend:/app
       - /app/node_modules

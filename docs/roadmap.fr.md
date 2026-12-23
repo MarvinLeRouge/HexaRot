@@ -65,6 +65,10 @@
 - [x] CI-012 - Corriger les injections shell des workflows Track, et leurs alertes actionlint
 - [x] CHORE-021 - Exécuter les quatre images de conteneurs avec un utilisateur non root
 - [x] CHORE-022 - Traiter les dernières alertes Semgrep : délai Dependabot de 7 jours, annotations justifiées sur les faux positifs
+- [x] DOCS-004 - Planifier les prochaines tâches de maintenance trouvées pendant les corrections de l'audit de sécurité
+- [ ] CI-013 - Figer les paquets Octokit de la synchronisation du backlog, qui a accès à un jeton GitHub
+- [ ] CHORE-023 - Traiter les dernières dépendances de développement vulnérables (`glob`, `minimatch`, `semver`)
+- [ ] FIX-011 - Faire reconnaître les noms de branches actuels (`type/NNN-description`) par les workflows Track
 
 ---
 

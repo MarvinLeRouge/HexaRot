@@ -3565,3 +3565,96 @@ Nine MEDIUM findings were left. Four asked for a Dependabot cooldown: wait 7 day
 - [x] Every ignored finding names its rule and is justified next to the code
 - [x] Semgrep reports nothing on the repository
 <!-- ITEM:END -->
+
+<!-- ITEM:BEGIN -->
+### [DOCS-004] Plan the next maintenance tasks
+
+- **type:** docs
+- **id:** DOCS-004
+- **milestone:** v2
+- **status:** done
+- **priority:** low
+- **domain:** docs
+- **complexity:** XS
+- **parent:** ~
+- **depends-on:** ~
+- **learning:** ~
+- **labels:** [docs, domain:docs, priority:low, milestone:v2]
+
+#### Description
+Record the follow-ups found during the security audit fixes: CI-013, CHORE-023 and FIX-011.
+
+#### Acceptance criteria
+- [x] The three tasks are in the backlog and in both roadmap files
+<!-- ITEM:END -->
+
+<!-- ITEM:BEGIN -->
+### [CI-013] Pin the Octokit packages of the backlog sync
+
+- **type:** ci
+- **id:** CI-013
+- **milestone:** v2
+- **status:** ready
+- **priority:** high
+- **domain:** infra
+- **complexity:** XS
+- **parent:** ~
+- **depends-on:** ~
+- **learning:** ~
+- **labels:** [ci, domain:infra, priority:high, milestone:v2]
+
+#### Description
+`sync-backlog.yml` runs `npm install @octokit/rest @octokit/graphql` with no version and no lockfile, in a job that has access to `HEXAROT_PROJECT_TOKEN`. A compromised release would be installed at once, and Dependabot does not track these packages, so its cooldown does not apply.
+
+#### Acceptance criteria
+- [ ] `.github/scripts` has a `package.json` and a lockfile, and the workflow installs with `npm ci`
+- [ ] Dependabot tracks this directory with the same 7-day cooldown
+- [ ] A backlog sync still succeeds after the merge
+<!-- ITEM:END -->
+
+<!-- ITEM:BEGIN -->
+### [CHORE-023] Clear the vulnerable development dependencies
+
+- **type:** chore
+- **id:** CHORE-023
+- **milestone:** v2
+- **status:** ready
+- **priority:** medium
+- **domain:** infra
+- **complexity:** S
+- **parent:** ~
+- **depends-on:** ~
+- **learning:** ~
+- **labels:** [chore, domain:infra, priority:medium, milestone:v2]
+
+#### Description
+Moderate and low advisories remain on `glob`, `minimatch` and `semver`, all reported in development tooling (mainly Jest on the backend and `@vue/test-utils` on the frontend). `npm audit fix --force` would downgrade these tools: look for compatible updates or targeted overrides first, and dismiss with a reason what cannot be fixed.
+
+#### Acceptance criteria
+- [ ] Every open Dependabot alert is fixed, or dismissed with a reason
+- [ ] Unit and end-to-end tests pass on both sides without downgrading Jest or `@vue/test-utils`
+<!-- ITEM:END -->
+
+<!-- ITEM:BEGIN -->
+### [FIX-011] Track workflows ignore the current branch names
+
+- **type:** fix
+- **id:** FIX-011
+- **milestone:** v2
+- **status:** ready
+- **priority:** low
+- **domain:** infra
+- **complexity:** XS
+- **parent:** ~
+- **depends-on:** ~
+- **learning:** ~
+- **labels:** [fix, domain:infra, priority:low, milestone:v2]
+
+#### Description
+`track-branch.yml` and `track-pr.yml` look for an uppercase `TYPE-NNN` in the branch name, while branches are named `type/NNN-description`. They are ignored, so the issue never moves on the Kanban board. Accept this format and build the uppercase ID from it.
+
+#### Acceptance criteria
+- [ ] `fix/011-some-description` gives the ID `FIX-011` in both workflows
+- [ ] Names containing `TYPE-NNN` still work, other names are still ignored
+- [ ] The branch name is still passed through an environment variable (CI-012)
+<!-- ITEM:END -->

@@ -443,6 +443,8 @@ automatically from Conventional Commits history.
 - Update CHANGELOG.md (#357)
 - Update CHANGELOG.md (#362)
 - Adopt the standard pull request template (CHORE-017)
+- Update CHANGELOG.md (#379)
+- Ignore gitleaks false positive (CHORE-018)
 
 ### Other
 

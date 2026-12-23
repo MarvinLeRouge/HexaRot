@@ -3397,3 +3397,26 @@ Replace the repository pull request template with the portfolio standard one (ti
 - `.github/pull_request_template.md` matches `project-templates/components/github/pull_request_template.md`
 - CONTRIBUTING.md and its French version have a Pull requests section with the title rule
 <!-- ITEM:END -->
+
+<!-- ITEM:BEGIN -->
+### [CHORE-018] Ignore the gitleaks false positive in the Git history
+
+- **type:** chore
+- **id:** CHORE-018
+- **milestone:** v2
+- **status:** done
+- **priority:** low
+- **domain:** infra
+- **complexity:** XS
+- **parent:** ~
+- **depends-on:** ~
+- **learning:** ~
+- **labels:** [chore, domain:infra, priority:low, milestone:v2]
+
+#### Description
+Not a real leak: gitleaks flags `backend/README.md:5` in commit `68e9683`, a placeholder token (`abc123def456`) in the CircleCI badge URL of the default NestJS README. The line is already gone from the current README. Ignore this single finding by fingerprint, without rewriting the history.
+
+#### Acceptance criteria
+- [x] `.gitleaksignore` lists only the fingerprint of this finding
+- [x] A full history scan with gitleaks reports no leak
+<!-- ITEM:END -->

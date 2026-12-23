@@ -116,6 +116,7 @@ automatically from Conventional Commits history.
 - Scan staged changes for secrets with gitleaks (CI-009)
 - Run backlog syncs one at a time and tolerate duplicate issues
 - Run one deploy at a time (CI-011)
+- Fix shell injections in the Track workflows (CI-012)
 
 ### Documentation
 

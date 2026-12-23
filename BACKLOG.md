@@ -3493,3 +3493,27 @@ No test covered the application in a real browser. Add a small Playwright suite 
 - [x] The suite runs in CI and blocks the pull request through "CI status"
 - [x] CONTRIBUTING (English and French) explains how to run it locally
 <!-- ITEM:END -->
+
+<!-- ITEM:BEGIN -->
+### [CI-012] Fix the shell injections in the Track workflows
+
+- **type:** ci
+- **id:** CI-012
+- **milestone:** v2
+- **status:** done
+- **priority:** high
+- **domain:** infra
+- **complexity:** XS
+- **parent:** ~
+- **depends-on:** ~
+- **learning:** ~
+- **labels:** [ci, domain:infra, priority:high, milestone:v2]
+
+#### Description
+`track-branch.yml` and `track-pr.yml` pasted the branch name into a shell script, so a branch named `feat/$(command)` ran that command in CI. Pass the branch name, backlog ID and issue number through environment variables, and clear the actionlint findings of both files (missing quotes, intended `$` in GraphQL queries).
+
+#### Acceptance criteria
+- [x] No `${{ }}` expression is left inside the scripts of both workflows
+- [x] Semgrep reports no shell injection, actionlint reports nothing
+- [x] A branch name containing shell syntax is treated as plain text
+<!-- ITEM:END -->

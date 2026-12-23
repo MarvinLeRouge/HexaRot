@@ -62,6 +62,7 @@
 - [x] CHORE-019 - Fix the container image CVEs: `.dockerignore` files, Alpine security upgrades, no npm in the backend production image, `mysql2` override
 - [x] CHORE-020 - Remove npm from the dev images to clear their remaining CVEs
 - [x] TEST-007 - Add Playwright browser tests for the main user flows, run in CI
+- [x] CI-012 - Fix the shell injections in the Track workflows, and their actionlint findings
 
 ---
 

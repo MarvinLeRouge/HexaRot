@@ -7,10 +7,13 @@ WORKDIR /app
 # ─── dev — Vite HMR ─────────────────────────────────────────────────────────
 FROM base AS dev
 COPY package*.json ./
-RUN npm ci
+# npm is only needed to install, and the packages it bundles carry unfixed CVEs
+RUN npm ci \
+  && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
+ENV PATH=/app/node_modules/.bin:$PATH
 COPY . .
 EXPOSE 5173
-CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
+CMD ["vite", "--host", "0.0.0.0"]
 
 # ─── build — type-check and bundle static assets ───────────────────────────
 FROM base AS build

@@ -8,9 +8,12 @@ WORKDIR /app
 FROM base AS dev
 COPY package*.json ./
 COPY prisma ./prisma
-RUN npm ci
+# npm is only needed to install, and the packages it bundles carry unfixed CVEs
+RUN npm ci \
+  && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
+ENV PATH=/app/node_modules/.bin:$PATH
 COPY . .
-CMD ["npm", "run", "start:dev"]
+CMD ["nest", "start", "--watch"]
 
 # ─── build — compile TypeScript to dist/ ───────────────────────────────────
 FROM base AS build

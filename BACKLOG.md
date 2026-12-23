@@ -3446,3 +3446,26 @@ Known remainder: the dev images need npm, whose bundled `tar` and `promzard` hav
 - [x] Production images have no HIGH or CRITICAL CVE in a Trivy scan
 - [x] Migrations, seed and startup work in the production backend image without npm
 <!-- ITEM:END -->
+
+<!-- ITEM:BEGIN -->
+### [CHORE-020] Remove npm from the dev images
+
+- **type:** chore
+- **id:** CHORE-020
+- **milestone:** v2
+- **status:** done
+- **priority:** medium
+- **domain:** infra
+- **complexity:** XS
+- **parent:** ~
+- **depends-on:** CHORE-019
+- **learning:** ~
+- **labels:** [chore, domain:infra, priority:medium, milestone:v2]
+
+#### Description
+The 23 HIGH CVEs left in each dev image all come from the npm bundled in the Node image (`tar`, `promzard`), with no fixed npm release yet. npm is only needed to install dependencies: remove it afterwards and start `nest` and `vite` directly. npm commands then run on the host, not in the containers.
+
+#### Acceptance criteria
+- [x] Dev images have no HIGH or CRITICAL CVE in a Trivy scan
+- [x] The Compose stack starts, with migrations, seed and hot reload working
+<!-- ITEM:END -->

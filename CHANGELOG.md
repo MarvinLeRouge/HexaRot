@@ -446,6 +446,7 @@ automatically from Conventional Commits history.
 - Update CHANGELOG.md (#379)
 - Ignore gitleaks false positive (CHORE-018)
 - Fix container image vulnerabilities (CHORE-019)
+- Remove npm from the dev images (CHORE-020)
 
 ### Other
 

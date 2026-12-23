@@ -12,17 +12,19 @@ jobs:
     steps:
       - name: Extract backlog ID from branch name
         id: extract
+        env:
+          # Chosen by the author of the branch: never interpolate it in the script
+          BRANCH: ${{ github.ref_name }}
         run: |
-          BRANCH="${{ github.ref_name }}"
           # Convention: type/ID-description (e.g. feat/FEAT-001-visual-alphabet)
           ID=$(echo "$BRANCH" | grep -oE '[A-Z]+-[0-9]+' | head -1)
           if [ -z "$ID" ]; then
             echo "Branch '$BRANCH' does not match backlog convention — ignored."
-            echo "matched=false" >> $GITHUB_OUTPUT
+            echo "matched=false" >> "$GITHUB_OUTPUT"
           else
             echo "Backlog ID: $ID"
-            echo "matched=true" >> $GITHUB_OUTPUT
-            echo "backlog_id=$ID" >> $GITHUB_OUTPUT
+            echo "matched=true" >> "$GITHUB_OUTPUT"
+            echo "backlog_id=$ID" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Find issue by backlog ID
@@ -30,8 +32,9 @@ jobs:
         id: find-issue
         env:
           GH_TOKEN: ${{ secrets.HEXAROT_PROJECT_TOKEN }}
+          ID: ${{ steps.extract.outputs.backlog_id }}
         run: |
-          ID="${{ steps.extract.outputs.backlog_id }}"
+          # shellcheck disable=SC2016 # the $ in single quotes are GraphQL variables
           # Search for issue containing the backlog-id marker
           ISSUE_NUMBER=$(gh api graphql -f query='
             query($repo: String!, $owner: String!) {
@@ -49,22 +52,23 @@ jobs:
 
           if [ -z "$ISSUE_NUMBER" ]; then
             echo "No open issue found for backlog ID '$ID' — ignored."
-            echo "found=false" >> $GITHUB_OUTPUT
+            echo "found=false" >> "$GITHUB_OUTPUT"
           else
             echo "Found issue #$ISSUE_NUMBER"
-            echo "found=true" >> $GITHUB_OUTPUT
-            echo "issue_number=$ISSUE_NUMBER" >> $GITHUB_OUTPUT
+            echo "found=true" >> "$GITHUB_OUTPUT"
+            echo "issue_number=$ISSUE_NUMBER" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Move issue to In Progress on Kanban
         if: steps.find-issue.outputs.found == 'true'
         env:
           GH_TOKEN: ${{ secrets.HEXAROT_PROJECT_TOKEN }}
+          ISSUE_NUMBER: ${{ steps.find-issue.outputs.issue_number }}
         run: |
-          ISSUE_NUMBER="${{ steps.find-issue.outputs.issue_number }}"
           PROJECT_ID="PVT_kwHOAA1qPc4BSIDU"
 
           # Get project item ID for this issue
+          # shellcheck disable=SC2016 # the $ in single quotes are GraphQL variables
           ITEM_ID=$(gh api graphql -f query='
             query($project: ID!) {
               node(id: $project) {
@@ -91,6 +95,7 @@ jobs:
           fi
 
           # Get the Status field ID and the In Progress option ID
+          # shellcheck disable=SC2016 # the $ in single quotes are GraphQL variables
           FIELD_INFO=$(gh api graphql -f query='
             query($project: ID!) {
               node(id: $project) {
@@ -121,6 +126,7 @@ jobs:
           fi
 
           # Update the item status
+          # shellcheck disable=SC2016 # the $ in single quotes are GraphQL variables
           gh api graphql -f query='
             mutation($project: ID!, $item: ID!, $field: ID!, $option: String!) {
               updateProjectV2ItemFieldValue(input: {

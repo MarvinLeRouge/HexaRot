@@ -1,5 +1,7 @@
 # ─── base ────────────────────────────────────────────────────────────────
 FROM node:26-alpine AS base
+# Security fixes published since the base image was built
+RUN apk upgrade --no-cache
 WORKDIR /app
 
 # ─── dev — hot reload via nest start --watch ───────────────────────────────
@@ -23,7 +25,11 @@ FROM base AS production
 ENV NODE_ENV=production
 COPY package*.json ./
 COPY prisma ./prisma
-RUN npm ci --omit=dev
+# npm is not needed at runtime, and the packages it bundles carry unfixed CVEs
+RUN npm ci --omit=dev \
+  && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
+# `prisma db seed` runs `tsx`, which npx used to put on the PATH
+ENV PATH=/app/node_modules/.bin:$PATH
 COPY --from=build /app/dist ./dist
 COPY prisma.config.ts ./prisma.config.ts
 EXPOSE 3000

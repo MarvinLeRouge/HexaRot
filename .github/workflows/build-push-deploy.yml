@@ -141,14 +141,14 @@ jobs:
 
             echo "==> Run pending migrations"
             docker compose -f docker-compose.prod.yml run --rm --no-deps backend \
-              npx prisma migrate deploy
+              node_modules/.bin/prisma migrate deploy
 
             echo "==> Seed reference data and admin account"
             # seed.ts idempotently upserts the alphabet data and the single admin
             # account (update: {} on conflict) - safe to run on every deploy, never
             # overwrites an existing account's password, role, or status.
             docker compose -f docker-compose.prod.yml run --rm --no-deps backend \
-              npx prisma db seed
+              node_modules/.bin/prisma db seed
 
             echo "==> Start all services"
             docker compose -f docker-compose.prod.yml up -d --remove-orphans

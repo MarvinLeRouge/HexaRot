@@ -1,5 +1,7 @@
 # ─── base ────────────────────────────────────────────────────────────────
 FROM node:26-alpine AS base
+# Security fixes published since the base image was built
+RUN apk upgrade --no-cache
 WORKDIR /app
 
 # ─── dev — Vite HMR ─────────────────────────────────────────────────────────
@@ -26,6 +28,8 @@ RUN npm run build
 
 # ─── production — Nginx serving static assets ──────────────────────────────
 FROM nginx:alpine AS production
+# Security fixes published since the base image was built
+RUN apk upgrade --no-cache
 COPY --from=build /app/dist /usr/share/nginx/html
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 EXPOSE 80

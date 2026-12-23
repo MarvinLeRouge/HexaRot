@@ -63,6 +63,7 @@
 - [x] CHORE-020 - Remove npm from the dev images to clear their remaining CVEs
 - [x] TEST-007 - Add Playwright browser tests for the main user flows, run in CI
 - [x] CI-012 - Fix the shell injections in the Track workflows, and their actionlint findings
+- [x] CHORE-021 - Run the four container images as a non-root user
 
 ---
 

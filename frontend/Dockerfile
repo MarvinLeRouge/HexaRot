@@ -13,6 +13,9 @@ RUN npm ci \
 ENV PATH=/app/node_modules/.bin:$PATH
 COPY . .
 EXPOSE 5173
+# The dev server writes in node_modules (Vite cache), but never needs root
+RUN chown node:node node_modules
+USER node
 CMD ["vite", "--host", "0.0.0.0"]
 
 # ─── build — type-check and bundle static assets ───────────────────────────
@@ -36,4 +39,7 @@ RUN apk upgrade --no-cache
 COPY --from=build /app/dist /usr/share/nginx/html
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 EXPOSE 80
+# nginx writes its cache and pid file there; Docker lets a non-root user listen on port 80
+RUN chown -R nginx:nginx /var/cache/nginx /run
+USER nginx
 CMD ["nginx", "-g", "daemon off;"]

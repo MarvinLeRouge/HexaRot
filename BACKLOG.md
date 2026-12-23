@@ -3517,3 +3517,27 @@ No test covered the application in a real browser. Add a small Playwright suite 
 - [x] Semgrep reports no shell injection, actionlint reports nothing
 - [x] A branch name containing shell syntax is treated as plain text
 <!-- ITEM:END -->
+
+<!-- ITEM:BEGIN -->
+### [CHORE-021] Run the containers as a non-root user
+
+- **type:** chore
+- **id:** CHORE-021
+- **milestone:** v2
+- **status:** done
+- **priority:** high
+- **domain:** infra
+- **complexity:** S
+- **parent:** ~
+- **depends-on:** CHORE-020
+- **learning:** ~
+- **labels:** [chore, domain:infra, priority:high, milestone:v2]
+
+#### Description
+The four images (backend and frontend, dev and production) ran as root. Run them as the user their base image provides: `node`, or `nginx` for the production frontend, which keeps listening on port 80.
+
+#### Acceptance criteria
+- [x] No container of the four images runs as root
+- [x] Semgrep reports no `missing-user` finding
+- [x] Migrations, seed, hot reload and the browser tests work on the local stack
+<!-- ITEM:END -->

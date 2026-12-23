@@ -65,6 +65,10 @@
 - [x] CI-012 - Fix the shell injections in the Track workflows, and their actionlint findings
 - [x] CHORE-021 - Run the four container images as a non-root user
 - [x] CHORE-022 - Clear the remaining Semgrep findings: 7-day Dependabot cooldown, justified annotations on false positives
+- [x] DOCS-004 - Plan the next maintenance tasks found during the security audit fixes
+- [ ] CI-013 - Pin the Octokit packages of the backlog sync, which has access to a GitHub token
+- [ ] CHORE-023 - Clear the remaining vulnerable development dependencies (`glob`, `minimatch`, `semver`)
+- [ ] FIX-011 - Make the Track workflows recognise the current branch names (`type/NNN-description`)
 
 ---
 

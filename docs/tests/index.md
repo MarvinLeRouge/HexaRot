@@ -56,6 +56,11 @@ the combined project total against the target on every pull request.
 - Location: co-located with source files (`*.spec.ts`)
 - Mocking: `vi.mock` for API calls (fetch/axios)
 
+### Browser tests (Playwright)
+- Scope: main user flows (login, encode then decode, key), on the real frontend, API and database
+- Location: `e2e/` directory at the repository root
+- Requires: the seeded admin account; nothing is mocked and no account is created
+
 ---
 
 ## 4. Conventions

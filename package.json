@@ -4,7 +4,8 @@
   "description": "HexaRot — A visual cipher combining colour-based symbol encoding with geometric block rotations. Web application and REST API built with NestJS, Vue.js 3 and TypeScript.",
   "private": true,
   "scripts": {
-    "prepare": "husky"
+    "prepare": "husky",
+    "test:e2e": "playwright test"
   },
   "repository": {
     "type": "git",
@@ -17,6 +18,7 @@
   },
   "homepage": "https://github.com/MarvinLeRouge/HexaRot#readme",
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.0"
   },

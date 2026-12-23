@@ -3469,3 +3469,27 @@ The 23 HIGH CVEs left in each dev image all come from the npm bundled in the Nod
 - [x] Dev images have no HIGH or CRITICAL CVE in a Trivy scan
 - [x] The Compose stack starts, with migrations, seed and hot reload working
 <!-- ITEM:END -->
+
+<!-- ITEM:BEGIN -->
+### [TEST-007] Playwright browser tests for the main user flows
+
+- **type:** test
+- **id:** TEST-007
+- **milestone:** v2
+- **status:** done
+- **priority:** medium
+- **domain:** infra
+- **complexity:** S
+- **parent:** ~
+- **depends-on:** ~
+- **learning:** ~
+- **labels:** [test, domain:infra, priority:medium, milestone:v2]
+
+#### Description
+No test covered the application in a real browser. Add a small Playwright suite on the main flows, against the real frontend, API and database. Registration is left out: it needs a test SMTP server to follow the verification email.
+
+#### Acceptance criteria
+- [x] Login redirect, rejected password, encode then decode (PNG and SVG), key generation then parsing are covered
+- [x] The suite runs in CI and blocks the pull request through "CI status"
+- [x] CONTRIBUTING (English and French) explains how to run it locally
+<!-- ITEM:END -->

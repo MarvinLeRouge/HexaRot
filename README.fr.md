@@ -107,7 +107,7 @@ longueur d'origine.
 | Rendu d'images | Sharp (PNG) + SVG natif |
 | Frontend | Vue.js 3 + TypeScript + vue-i18n |
 | DevOps | Docker Compose, Traefik (en local et en production), GitHub Actions (CI, puis build vers GHCR et déploiement sur un VPS) |
-| Tests | Suites Jest unitaires et e2e Supertest (backend), Vitest (frontend) |
+| Tests | Suites Jest unitaires et e2e Supertest (backend), Vitest (frontend), Playwright (navigateur) |
 
 ---
 

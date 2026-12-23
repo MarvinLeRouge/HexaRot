@@ -61,6 +61,7 @@
 - [x] CHORE-018 - Ignore a gitleaks false positive in the Git history (placeholder token from the default NestJS README, not a real leak)
 - [x] CHORE-019 - Fix the container image CVEs: `.dockerignore` files, Alpine security upgrades, no npm in the backend production image, `mysql2` override
 - [x] CHORE-020 - Remove npm from the dev images to clear their remaining CVEs
+- [x] TEST-007 - Add Playwright browser tests for the main user flows, run in CI
 
 ---
 

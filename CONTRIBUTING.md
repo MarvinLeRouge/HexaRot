@@ -48,9 +48,18 @@ npm run dev
 
 ```bash
 cd backend && npm run test       # unit tests (Jest)
-cd backend && npm run test:e2e   # end-to-end tests
+cd backend && npm run test:e2e   # API tests (Supertest, needs PostgreSQL)
 cd frontend && npm run test      # unit tests (Vitest)
 ```
+
+Browser tests (Playwright) live in `e2e/` and run from the repository root, against the running Docker Compose stack:
+
+```bash
+npm install && npx playwright install chromium   # first time only
+E2E_BASE_URL=http://hexarot.marvinlerouge.local npm run test:e2e
+```
+
+They log in as the seeded admin, with the `SEED_ADMIN_*` values of `.env`. Each run uses 3 of the 5 logins allowed per minute, so wait a minute before running them again.
 
 Coverage thresholds (`codecov.yml`, blocking): project 85% (±2%), patch 90% (±5%).
 

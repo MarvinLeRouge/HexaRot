@@ -106,7 +106,7 @@ with a `?` placeholder rather than storing or leaking the original length anywhe
 | Image rendering | Sharp (PNG) + native SVG |
 | Frontend | Vue.js 3 + TypeScript + vue-i18n |
 | DevOps | Docker Compose, Traefik (local and production), GitHub Actions (CI, then build to GHCR and deploy to a VPS) |
-| Tests | Jest unit and Supertest e2e suites (backend), Vitest (frontend) |
+| Tests | Jest unit and Supertest e2e suites (backend), Vitest (frontend), Playwright (browser) |
 
 ---
 

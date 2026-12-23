@@ -80,6 +80,7 @@ desktop.ini
 coverage/
 coverage-e2e/
 .nyc_output/
+test-results/
 
 # Tooling output
 .serena

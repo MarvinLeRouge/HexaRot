@@ -48,9 +48,18 @@ npm run dev
 
 ```bash
 cd backend && npm run test       # tests unitaires (Jest)
-cd backend && npm run test:e2e   # tests end-to-end
+cd backend && npm run test:e2e   # tests de l'API (Supertest, PostgreSQL requis)
 cd frontend && npm run test      # tests unitaires (Vitest)
 ```
+
+Les tests navigateur (Playwright) sont dans `e2e/` et se lancent depuis la racine du dépôt, sur la stack Docker Compose démarrée :
+
+```bash
+npm install && npx playwright install chromium   # la première fois seulement
+E2E_BASE_URL=http://hexarot.marvinlerouge.local npm run test:e2e
+```
+
+Ils se connectent avec le compte admin du seed, via les valeurs `SEED_ADMIN_*` de `.env`. Chaque lancement utilise 3 des 5 connexions autorisées par minute : attendre une minute avant de les relancer.
 
 Seuils de couverture (`codecov.yml`, bloquants) : projet 85% (±2%), patch 90% (±5%).
 

@@ -521,5 +521,6 @@ automatically from Conventional Commits history.
 - Raise branch and function coverage across api/components/stores/views
 - Mock PrismaService in the key service spec
 - Close per-file coverage gaps
+- Add Playwright browser tests (TEST-007)
 
 

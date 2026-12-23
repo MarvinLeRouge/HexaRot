@@ -49,11 +49,13 @@ function parseBacklog(content) {
     item.id = headingMatch[1];
 
     const field = (name) => {
+      // nosemgrep: detect-non-literal-regexp -- name is always a literal from this file
       const match = raw.match(new RegExp('^-\\s+\\*\\*' + name + ':\\*\\*\\s+(.+)$', 'm'));
       return match ? match[1].trim() : null;
     };
 
     const listField = (name) => {
+      // nosemgrep: detect-non-literal-regexp -- name is always a literal from this file
       const match = raw.match(new RegExp('^-\\s+\\*\\*' + name + ':\\*\\*\\s+\\[(.*)\\]$', 'm'));
       if (!match) return null;
       return match[1].split(',').map(s => s.trim()).filter(Boolean);
@@ -173,6 +175,7 @@ function applyReadyPromotions(content, promotions) {
   let updated = content;
   for (const id of promotions) {
     const escapedId = id.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, '\\$&');
+    // nosemgrep: detect-non-literal-regexp -- parseBacklog only accepts [A-Z]+-\d+ ids, and the id is escaped above
     const regex = new RegExp(
       '(<!-- ITEM:BEGIN -->\\n[\\s\\S]*?\\[' + escapedId + '\\][\\s\\S]*?- \\*\\*status:\\*\\* )backlog',
       'g'

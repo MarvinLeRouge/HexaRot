@@ -100,7 +100,7 @@ function downloadSvg(): void {
           {{ t('encode.result.staleBadge') }}
         </span>
         <!-- eslint-disable-next-line vue/no-v-html, vue/max-attributes-per-line -- result.svg is generated exclusively by this project's own backend renderer, never from user input, so it is a trusted string. -->
-        <div class="encode-result-panel__svg" v-html="result.svg" />
+        <div class="encode-result-panel__svg" v-html="result.svg" /> <!-- nosemgrep: avoid-v-html -->
       </div>
 
       <div class="encode-result-panel__key">

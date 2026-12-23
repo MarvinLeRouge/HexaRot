@@ -3541,3 +3541,27 @@ The four images (backend and frontend, dev and production) ran as root. Run them
 - [x] Semgrep reports no `missing-user` finding
 - [x] Migrations, seed, hot reload and the browser tests work on the local stack
 <!-- ITEM:END -->
+
+<!-- ITEM:BEGIN -->
+### [CHORE-022] Clear the remaining Semgrep findings
+
+- **type:** chore
+- **id:** CHORE-022
+- **milestone:** v2
+- **status:** done
+- **priority:** medium
+- **domain:** infra
+- **complexity:** XS
+- **parent:** ~
+- **depends-on:** ~
+- **learning:** ~
+- **labels:** [chore, domain:infra, priority:medium, milestone:v2]
+
+#### Description
+Nine MEDIUM findings were left. Four asked for a Dependabot cooldown: wait 7 days before proposing a new version, so that a compromised release has time to be spotted (security updates are not delayed). The other five are false positives, annotated in place with the reason and the exact rule.
+
+#### Acceptance criteria
+- [x] Every Dependabot entry has a 7-day cooldown
+- [x] Every ignored finding names its rule and is justified next to the code
+- [x] Semgrep reports nothing on the repository
+<!-- ITEM:END -->

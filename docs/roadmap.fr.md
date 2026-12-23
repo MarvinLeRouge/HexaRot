@@ -64,6 +64,7 @@
 - [x] TEST-007 - Ajouter des tests navigateur Playwright sur les parcours principaux, lancés en CI
 - [x] CI-012 - Corriger les injections shell des workflows Track, et leurs alertes actionlint
 - [x] CHORE-021 - Exécuter les quatre images de conteneurs avec un utilisateur non root
+- [x] CHORE-022 - Traiter les dernières alertes Semgrep : délai Dependabot de 7 jours, annotations justifiées sur les faux positifs
 
 ---
 

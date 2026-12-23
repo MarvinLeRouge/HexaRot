@@ -449,6 +449,7 @@ automatically from Conventional Commits history.
 - Fix container image vulnerabilities (CHORE-019)
 - Remove npm from the dev images (CHORE-020)
 - Run the containers as a non-root user (CHORE-021)
+- Clear the remaining Semgrep findings (CHORE-022)
 
 ### Other
 

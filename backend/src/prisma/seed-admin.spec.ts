@@ -122,6 +122,7 @@ describe('seedAdminUser', () => {
   it.each(['.env.example', 'backend/.env.example'])(
     'refuses the SEED_ADMIN_PASSWORD value documented in %s',
     (file) => {
+      // nosemgrep: path-join-resolve-traversal -- file is one of the two literals above
       const content = readFileSync(join(__dirname, '../../..', file), 'utf8');
       const documented = /^SEED_ADMIN_PASSWORD=(.*)$/m.exec(content)?.[1];
 

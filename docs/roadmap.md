@@ -64,6 +64,7 @@
 - [x] TEST-007 - Add Playwright browser tests for the main user flows, run in CI
 - [x] CI-012 - Fix the shell injections in the Track workflows, and their actionlint findings
 - [x] CHORE-021 - Run the four container images as a non-root user
+- [x] CHORE-022 - Clear the remaining Semgrep findings: 7-day Dependabot cooldown, justified annotations on false positives
 
 ---
 

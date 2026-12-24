@@ -16,11 +16,11 @@
     "test:cov": "vitest run --passWithNoTests --coverage"
   },
   "dependencies": {
-    "@sentry/vue": "^11.26.0",
-    "pinia": "^4.1.0",
+    "@sentry/vue": "^11.27.0",
+    "pinia": "^4.1.1",
     "vue": "^3.5.47",
-    "vue-i18n": "^11.4.28",
-    "vue-router": "^5.7.0"
+    "vue-i18n": "^11.5.2",
+    "vue-router": "^5.7.2"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -29,16 +29,16 @@
     "@vitest/coverage-v8": "^5.1.2",
     "@vue/test-utils": "^2.6.0",
     "@vue/tsconfig": "^0.9.1",
-    "eslint": "^10.16.0",
+    "eslint": "^10.17.0",
     "eslint-plugin-vue": "^10.13.0",
     "globals": "^17.15.0",
-    "jsdom": "^31.1.0",
+    "jsdom": "^31.3.0",
     "markdown-it-attrs": "^5.0.1",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.75.0",
+    "typescript-eslint": "^8.76.0",
     "unplugin-vue-markdown": "^32.1.1",
-    "vite": "^8.4.2",
+    "vite": "^8.4.4",
     "vitest": "^5.0.5",
-    "vue-tsc": "^3.4.1"
+    "vue-tsc": "^3.4.2"
   }
 }

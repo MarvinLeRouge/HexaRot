@@ -69,6 +69,7 @@
 - [ ] CI-013 - Figer les paquets Octokit de la synchronisation du backlog, qui a accès à un jeton GitHub
 - [ ] CHORE-023 - Traiter les dernières dépendances de développement vulnérables (`glob`, `minimatch`, `semver`)
 - [ ] FIX-011 - Faire reconnaître les noms de branches actuels (`type/NNN-description`) par les workflows Track
+- [x] DOCS-005 - Aligner l'introduction du README sur les autres projets du portfolio (menu de langue, titre, accroche, badges de stack et de qualité, Concept)
 
 ---
 

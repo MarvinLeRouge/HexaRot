@@ -214,6 +214,7 @@ automatically from Conventional Commits history.
 - Fix FEAT-032 depends-on format for the sync parser
 - Add the deploy secrets section to the french contributing (DOCS-003)
 - Plan the next maintenance tasks (DOCS-004)
+- Align introduction with the portfolio
 
 ### Features
 

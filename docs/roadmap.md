@@ -69,6 +69,7 @@
 - [ ] CI-013 - Pin the Octokit packages of the backlog sync, which has access to a GitHub token
 - [ ] CHORE-023 - Clear the remaining vulnerable development dependencies (`glob`, `minimatch`, `semver`)
 - [ ] FIX-011 - Make the Track workflows recognise the current branch names (`type/NNN-description`)
+- [x] DOCS-005 - Align the README introduction with the other portfolio projects (language menu, title, tagline, stack and quality badges, Concept)
 
 ---
 

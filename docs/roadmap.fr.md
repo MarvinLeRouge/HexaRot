@@ -70,6 +70,7 @@
 - [ ] CHORE-023 - Traiter les dernières dépendances de développement vulnérables (`glob`, `minimatch`, `semver`)
 - [ ] FIX-011 - Faire reconnaître les noms de branches actuels (`type/NNN-description`) par les workflows Track
 - [x] DOCS-005 - Aligner l'introduction du README sur les autres projets du portfolio (menu de langue, titre, accroche, badges de stack et de qualité, Concept)
+- [x] DOCS-006 - Aligner les sections du README sur les autres projets du portfolio (noms, ordre, un pictogramme par section)
 
 ---
 

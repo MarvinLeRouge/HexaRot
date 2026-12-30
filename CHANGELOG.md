@@ -215,6 +215,7 @@ automatically from Conventional Commits history.
 - Add the deploy secrets section to the french contributing (DOCS-003)
 - Plan the next maintenance tasks (DOCS-004)
 - Align introduction with the portfolio
+- Align sections with the portfolio
 
 ### Features
 

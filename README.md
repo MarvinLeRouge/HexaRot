@@ -6,18 +6,18 @@
 
 > *Visual cipher combining colour-based symbol encoding (Hexahue alphabet) with geometric block rotations, packed into a compact, reusable key. Web application and REST API built with NestJS, Vue.js and TypeScript.*
 
-![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)
 ![NestJS](https://img.shields.io/badge/NestJS-12-E0234E?logo=nestjs&logoColor=white)
 ![Vue.js](https://img.shields.io/badge/Vue.js-3-4FC08D?logo=vuedotjs&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)
-[![CI](https://github.com/MarvinLeRouge/HexaRot/actions/workflows/ci.yml/badge.svg)](https://github.com/MarvinLeRouge/HexaRot/actions)
+![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
+[![CI](https://github.com/MarvinLeRouge/HexaRot/actions/workflows/ci.yml/badge.svg)](https://github.com/MarvinLeRouge/HexaRot/actions/workflows/ci.yml)
 [![Backend coverage](https://img.shields.io/codecov/c/github/MarvinLeRouge/HexaRot?flag=backend&label=backend&logo=codecov)](https://app.codecov.io/gh/MarvinLeRouge/HexaRot)
 [![Frontend coverage](https://img.shields.io/codecov/c/github/MarvinLeRouge/HexaRot?flag=frontend&label=frontend&logo=codecov)](https://app.codecov.io/gh/MarvinLeRouge/HexaRot)
 [![Quality](https://img.shields.io/endpoint?url=https%3A%2F%2Fradar.marvinlerouge.dev%2Fapi%2Fusers%2Fmarvinlerouge%2Frepositories%2Fhexarot%2Fbadge)](https://radar.marvinlerouge.dev/u/marvinlerouge/hexarot)
 [![License](https://img.shields.io/github/license/MarvinLeRouge/HexaRot?cacheSeconds=3600)](LICENSE)
 
-## Concept
+## 💡 Concept
 
 HexaRot encodes any text message into a colour grid using the
 [Hexahue](https://www.geocachingtoolbox.com/index.php?lang=en&page=hexahue) visual alphabet,
@@ -30,7 +30,7 @@ The same key decodes any message it was used to encode.
 
 ---
 
-## Features
+## 🎯 Features
 
 - **Encode**: text → colour cryptogram (PNG + SVG output)
 - **Decode**: cryptogram + key → plaintext
@@ -43,34 +43,47 @@ The same key decodes any message it was used to encode.
 
 ---
 
-## Quick start
+## 🧱 Tech stack
 
-**Prerequisites:** Docker, Docker Compose, and a local Traefik reverse proxy (local
-dev is routed through Traefik to mirror production; see
-[CONTRIBUTING.md](CONTRIBUTING.md#local-development-environment) for the one-time
-setup, including the required `/etc/hosts` entry).
+| Layer | Technology |
+|---|---|
+| Backend | NestJS 12 + TypeScript |
+| Database | PostgreSQL + Prisma |
+| Image rendering | Sharp (PNG) + native SVG |
+| Frontend | Vue.js 3 + TypeScript + vue-i18n |
+| DevOps | Docker Compose, Traefik (local and production), GitHub Actions (CI, then build to GHCR and deploy to a VPS) |
+| Tests | Jest unit and Supertest e2e suites (backend), Vitest (frontend), Playwright (browser) |
 
-```bash
-git clone https://github.com/MarvinLeRouge/HexaRot.git && cd HexaRot
-cp .env.example .env
-docker compose up
+---
+
+## 🏗️ Architecture
+
+See [docs/architecture.md](docs/architecture.md) for the overview, [docs/architecture/backend_architecture.md](docs/architecture/backend_architecture.md) and [docs/architecture/frontend_architecture.md](docs/architecture/frontend_architecture.md) for implementation details, and [docs/adr/](docs/adr/) for architecture decision records.
+
+```
+backend/
+├── alphabet/        # VisualAlphabet interface + HexahueAlphabet implementation
+├── cipher/          # Pre-processing, grid construction (no metadata header, by design)
+├── rotation/        # Block rotation engine (encode + inverse)
+├── key/             # KeyCodec: base36 encode/decode/validate
+├── reading-order/   # ReadingOrderStrategy implementations
+├── renderer/        # PngRenderer, SvgRenderer
+├── validation/      # GCD-based parameter validator
+├── correlation/     # Correlation score: how much grid structure survives the rotations
+├── auth/            # Registration, email verification, JWT login and route guards
+├── admin/           # User moderation endpoints (admin role only)
+├── mailer/          # Verification emails (Nodemailer, no-op mailer in tests)
+└── api/             # NestJS controllers + DTOs
+
+frontend/
+├── views/           # Encode, Decode, Key, Help, sign-in and admin views
+├── stores/          # Pinia stores
+└── i18n/            # English (V1), French (V2)
 ```
 
-The web interface is available at `http://hexarot.marvinlerouge.local`.
-The API is available at `http://hexarot.marvinlerouge.local/api`.
-
 ---
 
-## API
-
-All endpoints are prefixed with `/api`: `POST /encode`, `POST /decode`,
-`POST /key/generate`, `POST /key/parse`. See
-[docs/api/api_endpoints.md](docs/api/api_endpoints.md) for the full reference,
-including request/response examples.
-
----
-
-## The key format
+## 🔑 The key format
 
 A HexaRot key encodes all encryption parameters into a short base36 string:
 
@@ -98,47 +111,34 @@ with a `?` placeholder rather than storing or leaking the original length anywhe
 
 ---
 
-## Tech stack
+## 🚀 Getting started
 
-| Layer | Technology |
-|---|---|
-| Backend | NestJS 12 + TypeScript (strict) |
-| Database | PostgreSQL + Prisma |
-| Image rendering | Sharp (PNG) + native SVG |
-| Frontend | Vue.js 3 + TypeScript + vue-i18n |
-| DevOps | Docker Compose, Traefik (local and production), GitHub Actions (CI, then build to GHCR and deploy to a VPS) |
-| Tests | Jest unit and Supertest e2e suites (backend), Vitest (frontend), Playwright (browser) |
+**Prerequisites:** Docker, Docker Compose, and a local Traefik reverse proxy (local
+dev is routed through Traefik to mirror production; see
+[CONTRIBUTING.md](CONTRIBUTING.md#local-development-environment) for the one-time
+setup, including the required `/etc/hosts` entry).
+
+```bash
+git clone https://github.com/MarvinLeRouge/HexaRot.git && cd HexaRot
+cp .env.example .env
+docker compose up
+```
+
+The web interface is available at `http://hexarot.marvinlerouge.local`.
+The API is available at `http://hexarot.marvinlerouge.local/api`.
 
 ---
 
-## Architecture
+## 📡 API
 
-See [docs/architecture.md](docs/architecture.md) for the overview, [docs/architecture/backend_architecture.md](docs/architecture/backend_architecture.md) and [docs/architecture/frontend_architecture.md](docs/architecture/frontend_architecture.md) for implementation details, and [docs/adr/](docs/adr/) for architecture decision records.
-
-```
-backend/
-├── alphabet/        # VisualAlphabet interface + HexahueAlphabet implementation
-├── cipher/          # Pre-processing, grid construction (no metadata header, by design)
-├── rotation/        # Block rotation engine (encode + inverse)
-├── key/             # KeyCodec: base36 encode/decode/validate
-├── reading-order/   # ReadingOrderStrategy implementations
-├── renderer/        # PngRenderer, SvgRenderer
-├── validation/      # GCD-based parameter validator
-├── correlation/     # Correlation score: how much grid structure survives the rotations
-├── auth/            # Registration, email verification, JWT login and route guards
-├── admin/           # User moderation endpoints (admin role only)
-├── mailer/          # Verification emails (Nodemailer, no-op mailer in tests)
-└── api/             # NestJS controllers + DTOs
-
-frontend/
-├── views/           # Encode, Decode, Key, Help, sign-in and admin views
-├── stores/          # Pinia stores
-└── i18n/            # English (V1), French (V2)
-```
+All endpoints are prefixed with `/api`: `POST /encode`, `POST /decode`,
+`POST /key/generate`, `POST /key/parse`. See
+[docs/api/api_endpoints.md](docs/api/api_endpoints.md) for the full reference,
+including request/response examples.
 
 ---
 
-## Roadmap
+## 🗺️ Roadmap
 
 V1 is complete: infra, cipher pipeline, key codec, API, frontend, and test
 coverage are all done. V2 has already shipped the French interface, the
@@ -148,7 +148,7 @@ to come: an animated decoding mode. See
 
 ---
 
-## About
+## 📝 About
 
 Personal project with a dual purpose:
 
@@ -160,13 +160,13 @@ Personal project with a dual purpose:
 
 ---
 
-## Contributing
+## 🤝 Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for setup instructions, including the GitHub Actions
 token configuration required to run the full CI/CD pipeline.
 
 ---
 
-## License
+## 📋 License
 
 This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.

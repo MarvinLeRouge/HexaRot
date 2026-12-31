@@ -453,6 +453,7 @@ automatically from Conventional Commits history.
 - Remove npm from the dev images (CHORE-020)
 - Run the containers as a non-root user (CHORE-021)
 - Clear the remaining Semgrep findings (CHORE-022)
+- Clear the remaining vulnerable dependencies
 
 ### Other
 

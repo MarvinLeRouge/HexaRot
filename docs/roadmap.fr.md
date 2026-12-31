@@ -67,7 +67,7 @@
 - [x] CHORE-022 - Traiter les dernières alertes Semgrep : délai Dependabot de 7 jours, annotations justifiées sur les faux positifs
 - [x] DOCS-004 - Planifier les prochaines tâches de maintenance trouvées pendant les corrections de l'audit de sécurité
 - [ ] CI-013 - Figer les paquets Octokit de la synchronisation du backlog, qui a accès à un jeton GitHub
-- [ ] CHORE-023 - Traiter les dernières dépendances de développement vulnérables (`glob`, `minimatch`, `semver`)
+- [x] CHORE-023 - Traiter les dernières dépendances vulnérables (`glob`, `minimatch`, `semver`, `js-yaml`) : mises à jour des lockfiles, et overrides backend à retirer quand jest, `test-exclude`, `@sentry/bundler-plugins` (`glob` 15) et `@nestjs/cli` (`minimatch` 11.0.25 ou plus) accepteront les versions corrigées
 - [ ] FIX-011 - Faire reconnaître les noms de branches actuels (`type/NNN-description`) par les workflows Track
 - [x] DOCS-005 - Aligner l'introduction du README sur les autres projets du portfolio (menu de langue, titre, accroche, badges de stack et de qualité, Concept)
 - [x] DOCS-006 - Aligner les sections du README sur les autres projets du portfolio (noms, ordre, un pictogramme par section)

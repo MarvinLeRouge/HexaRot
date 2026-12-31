@@ -55,8 +55,15 @@
       "@nestjs/common": "$@nestjs/common",
       "@nestjs/core": "$@nestjs/core"
     },
+    "@nestjs/cli": {
+      "minimatch": "^11.0.31"
+    },
     "effect": ">=3.22.1 <4",
-    "mysql2": "^3.25.0"
+    "glob": "^15.0.14",
+    "mysql2": "^3.25.0",
+    "test-exclude": {
+      "minimatch": "^11.0.31"
+    }
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.7",

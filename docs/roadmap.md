@@ -67,7 +67,7 @@
 - [x] CHORE-022 - Clear the remaining Semgrep findings: 7-day Dependabot cooldown, justified annotations on false positives
 - [x] DOCS-004 - Plan the next maintenance tasks found during the security audit fixes
 - [ ] CI-013 - Pin the Octokit packages of the backlog sync, which has access to a GitHub token
-- [ ] CHORE-023 - Clear the remaining vulnerable development dependencies (`glob`, `minimatch`, `semver`)
+- [x] CHORE-023 - Clear the remaining vulnerable dependencies (`glob`, `minimatch`, `semver`, `js-yaml`): lockfile updates, and backend overrides to drop when jest, `test-exclude`, `@sentry/bundler-plugins` (`glob` 15) and `@nestjs/cli` (`minimatch` 11.0.25 or later) accept the fixed versions
 - [ ] FIX-011 - Make the Track workflows recognise the current branch names (`type/NNN-description`)
 - [x] DOCS-005 - Align the README introduction with the other portfolio projects (language menu, title, tagline, stack and quality badges, Concept)
 - [x] DOCS-006 - Align the README sections with the other portfolio projects (names, order, one pictogram per section)

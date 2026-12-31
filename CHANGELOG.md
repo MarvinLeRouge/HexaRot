@@ -494,6 +494,9 @@ automatically from Conventional Commits history.
 - Bump lint-staged
 - Bump actions/setup-node
 - Bump terser from 5.46.1 to 5.51.4 in /backend
+- Bump peter-evans/create-pull-request
+- Bump lint-staged
+- Bump helmet from 8.3.0 to 9.0.0 in /backend
 
 ### Refactoring
 

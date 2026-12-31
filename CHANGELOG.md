@@ -455,6 +455,7 @@ automatically from Conventional Commits history.
 - Clear the remaining Semgrep findings (CHORE-022)
 - Clear the remaining vulnerable dependencies
 - Update CHANGELOG.md (#410)
+- Update CHANGELOG.md (#411)
 
 ### Other
 
@@ -500,6 +501,7 @@ automatically from Conventional Commits history.
 - Bump helmet from 8.3.0 to 9.0.0 in /backend
 - Bump the npm-minor-patch group across 1 directory with 13 updates
 - Bump the npm-minor-patch group across 1 directory with 15 updates
+- Bump minimatch from 11.0.22 to 11.0.31 in /backend
 
 ### Refactoring
 
